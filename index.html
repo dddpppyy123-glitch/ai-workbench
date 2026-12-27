@@ -13,7 +13,8 @@ h1{margin:3px 0 2px;font-size:25px;letter-spacing:.06em;color:#fff;font-weight:8
 .stats{display:flex;gap:16px;margin-top:10px;font-size:12px;color:#cfd6cf;flex-wrap:wrap}
 .stats i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
 .stats b{color:#fff;font-size:14px}
-.pills{margin-top:10px;display:flex;gap:8px;pointer-events:auto}
+.pills{margin-top:10px;display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap}
+.viewbtn.on{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border-color:#f6d488}
 button{font-family:inherit;cursor:pointer}
 .pill{background:#2a2113;color:#f3c96b;border:1px solid #8a6a2f;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700}
 .pill.ghost{background:rgba(20,24,28,.8);color:#cfd6cf;border-color:#39424a}
@@ -43,20 +44,33 @@ button{font-family:inherit;cursor:pointer}
 <div id="scene"></div>
 <div class="hud">
  <div class="kicker">MUSE &amp; CREW · AI 公司</div>
- <h1>3D 总裁办公室</h1>
- <div class="live"><b>● LIVE</b> <span id="clock"></span> · 共 14 位在线 · 点任意工位看详情</div>
+ <h1 id="title">豪华办公大楼 · 全景</h1>
+ <div class="live"><b>● LIVE</b> <span id="clock"></span> · 共 14 位在线 · 全景看楼 · 点大楼进室内 · 点工位看详情</div>
  <div class="stats">
   <span><i style="background:#37e08b"></i>正在干 <b>8</b></span>
   <span><i style="background:#f3c96b"></i>等你拍板 <b>6</b></span>
   <span><i style="background:#ff7b72"></i>卡住 <b>2</b></span>
   <span><i style="background:#5ec8e6"></i>已收尾 <b>3</b></span>
  </div>
- <div class="pills"><button class="pill" id="pillPending">待拍板 6</button><button class="pill ghost" id="refresh">↻ 刷新</button></div>
+ <div class="pills">
+ <button class="pill viewbtn on" data-view="pano">🏙 全景</button>
+ <button class="pill viewbtn ghost" data-view="1">一层</button>
+ <button class="pill viewbtn ghost" data-view="2">二层</button>
+ <button class="pill viewbtn ghost" data-view="3">三层</button>
+ <button class="pill" id="pillPending">待拍板 6</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button>
+ <button class="pill ghost" id="refresh">↻ 刷新</button>
+</div>
 </div>
 <div id="toast"></div>
 <div id="card"><h2 id="cName"></h2><span class="badge" id="cBadge"></span><button id="close">× 关闭</button>
  <div class="meta" id="cMeta"></div><p id="cDesc"></p><div class="quote" id="cQuote"></div></div>
 <div id="sheet"><button id="sheetClose">×</button><h2>等你拍板</h2><div class="sub">点开只看，不自动执行——批完回指挥台说一声，Muse 再动手。</div><div id="items"></div></div>
+<div id="board" style="position:fixed;inset:auto 0 0 0;max-height:76vh;overflow:auto;z-index:8;background:rgba(11,13,16,.97);border-top:1px solid #8a6a2f;border-radius:20px 20px 0 0;padding:18px 18px 30px;display:none">
+<button id="boardClose" style="float:right;background:none;border:none;color:#9aa3ab;font-size:20px">×</button>
+<h2 style="margin:0 0 4px;color:#fff;font-size:20px">Muse 总经理 · 派活看板</h2>
+<div class="sub" style="font-size:11px;color:#9fb0a8;margin-bottom:12px">Muse 拆需求派活、审核汇报。GPT 经 8000API 真接入执行；豆包/DeepSeek 无接口标未接入，不派活不假装。</div>
+<div id="tasks"></div></div>
 <div class="bar"><button id="patrol">▶ 巡视一圈</button><button id="pendingBtn">抓卡点</button></div>
 
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
@@ -70,7 +84,7 @@ wrap.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x07090c);
 scene.fog=new THREE.Fog(0x07090c,26,46);
-const camera=new THREE.PerspectiveCamera(42,1,.1,100);
+const camera=new THREE.PerspectiveCamera(42,1,.1,220);
 let camPos=new THREE.Vector3(0,7.2,17.5),camTgt=new THREE.Vector3(0,3.4,0);
 camera.position.copy(camPos);
 
@@ -282,6 +296,88 @@ workstation(6.1,3.1,.9,0xc9a45c,I('吧台','等拍板','b-wait','二楼 · 茶�
  hit.userData.info=I('董事长办公室','等拍板','b-wait','三楼 · 整层只放老大办公室','玻璃大办公室加大班台、会客区、书柜墙、专属茶角。整层不放任何员工工位。待拍板 6 件在楼下清单里。','“老大拍板，我再动手。”');
  clickables.push(hit);
 })();
+
+/* ---------- 豪华办公大楼区全景（入口） ---------- */
+const ext=new THREE.Group();scene.add(ext);
+const cars=[];
+function facadeTexture(base,lit){const c=document.createElement('canvas');c.width=256;c.height=512;const x=c.getContext('2d');
+ x.fillStyle=base;x.fillRect(0,0,256,512);
+ for(let r=0;r<22;r++)for(let col=0;col<8;col++){const on=Math.random()<.55;
+  x.fillStyle=on?lit:'#10161f';x.globalAlpha=on?.55+Math.random()*.45:1;
+  x.fillRect(14+col*30,14+r*22,20,13);}
+ const t=new THREE.CanvasTexture(c);return t;}
+function tower(x,z,w,h,d,base,lit){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
+ new THREE.MeshStandardMaterial({map:facadeTexture(base,lit),roughness:.35,metalness:.4}));
+ m.position.set(x,h/2-.2,z);m.castShadow=true;m.receiveShadow=true;ext.add(m);
+ box(w+.3,.35,d+.3,M.gold,x,h+.0,z,ext);return m;}
+// 周边豪华写字楼群
+tower(-17,-7,7,17,7,'#1a2433','#ffd98a');tower(17.5,-8,8,21,8,'#16202e','#bfe3ff');
+tower(-24,3,6,12,6,'#1e2a3a','#ffe9b0');tower(24,2,6.5,14,6.5,'#182636','#ffd98a');
+tower(-13,-15,8,24,8,'#141e2c','#cfe8ff');tower(13,-16,9,27,9,'#121c2a','#ffe2a0');
+tower(0,-22,10,30,9,'#101826','#bfe3ff');
+// 主楼外观加固：金色腰线、入口雨棚、台阶、楼顶发光字
+[3.05,6.15,9.2].forEach(y=>box(W+.5,.16,D+.5,M.gold,0,y,0,ext));
+box(6.4,.18,2.6,M.metal,0,2.75,D/2+1.25,ext);
+box(6.4,.07,.1,M.gold,0,2.64,D/2+2.52,ext);
+[-2.9,2.9].forEach(x=>cyl(.09,.09,2.7,M.gold,x,1.35,D/2+2.35,ext,14));
+for(let i=0;i<3;i++)box(7-i*.7,.14,1.1-i*.25,new THREE.MeshStandardMaterial({color:0x3a4149,roughness:.5}),0,.07+i*.13,D/2+2.9-i*.28,ext);
+const doorSign=textSprite('MUSE AI 公司总部',{size:46,color:'#f3c96b',bg:'rgba(8,10,14,.8)',scale:1.05});
+doorSign.position.set(0,3.35,D/2+1.4);ext.add(doorSign);
+const enterSign=textSprite('👆 点大楼进入室内',{size:40,color:'#fff',bg:'rgba(20,90,55,.88)',scale:.95});
+enterSign.position.set(0,11.3,2.5);ext.add(enterSign);
+// 园区地面：广场、草坪
+const plaza=new THREE.Mesh(new THREE.PlaneGeometry(64,44),new THREE.MeshStandardMaterial({color:0x232a30,roughness:.6,metalness:.15}));
+plaza.rotation.x=-Math.PI/2;plaza.position.y=-.26;plaza.receiveShadow=true;ext.add(plaza);
+[[-13.5,6.5],[13.5,6.5],[-13.5,-4],[13.5,-4]].forEach(([x,z])=>{
+ const lawn=new THREE.Mesh(new THREE.PlaneGeometry(9,7),new THREE.MeshStandardMaterial({color:0x1d5c34,roughness:.95}));
+ lawn.rotation.x=-Math.PI/2;lawn.position.set(x,-.22,z);lawn.receiveShadow=true;ext.add(lawn);});
+// 喷泉
+cyl(2.2,2.4,.4,new THREE.MeshStandardMaterial({color:0x39424c,roughness:.4}),0,.0,9.6,ext,36);
+cyl(1.95,1.95,.12,new THREE.MeshBasicMaterial({color:0x3fa7d6}),0,.24,9.6,ext,36);
+cyl(.14,.22,1.1,M.metal,0,.7,9.6,ext,14);
+const spray=sph(.5,new THREE.MeshBasicMaterial({color:0xbfe9ff,transparent:true,opacity:.75}),0,1.55,9.6,ext);spray.scale.y=1.5;
+// 马路（楼前横路 + 两侧纵路）
+function road(w,d,x,z){const r=new THREE.Mesh(new THREE.PlaneGeometry(w,d),
+ new THREE.MeshStandardMaterial({color:0x14181d,roughness:.85}));
+ r.rotation.x=-Math.PI/2;r.position.set(x,-.2,z);r.receiveShadow=true;ext.add(r);return r;}
+road(64,5.4,0,15.2);road(5.4,44,-20.5,0);road(5.4,44,20.5,0);
+// 车道线 + 斑马线
+for(let x=-30;x<=30;x+=3)box(1.6,.02,.16,new THREE.MeshBasicMaterial({color:0xf5f0dc}),x,-.17,15.2,ext,false);
+for(let z=-20;z<=20;z+=3){box(.16,.02,1.6,new THREE.MeshBasicMaterial({color:0xf5f0dc}),-20.5,-.17,z,ext,false);
+ box(.16,.02,1.6,new THREE.MeshBasicMaterial({color:0xf5f0dc}),20.5,-.17,z,ext,false);}
+for(let i=0;i<6;i++)box(.55,.02,4.6,new THREE.MeshBasicMaterial({color:0xffffff}),-2.2+i*.9,-.16,15.2,ext,false);
+// 汽车
+function car(color,lane,speed,x0,dir){
+ const g=new THREE.Group();
+ const bm=new THREE.MeshStandardMaterial({color,roughness:.25,metalness:.6});
+ box(1.9,.42,.85,bm,0,.42,0,g);box(1.0,.38,.78,new THREE.MeshStandardMaterial({color:0x10161f,roughness:.15,metalness:.5}),-.08,.8,0,g);
+ [[-.62,.42],[.62,.42],[-.62,-.42],[.62,-.42]].forEach(([x,z])=>{
+  const w=cyl(.21,.21,.16,new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:.9}),x,.21,z,g,18);w.rotation.x=Math.PI/2;});
+ box(.06,.12,.6,new THREE.MeshBasicMaterial({color:0xfff3c4}),.97,.45,0,g,false);
+ box(.06,.12,.6,new THREE.MeshBasicMaterial({color:0xff4444}),-.97,.45,0,g,false);
+ g.position.set(x0,0,lane);if(dir<0)g.rotation.y=Math.PI;ext.add(g);
+ cars.push({g,speed:speed*dir});return g;}
+car(0xc0c6ce,13.9,5.2,-24,1);car(0x8a1f2d,16.5,4.4,18,-1);car(0x1f4d8a,13.9,6.0,6,1);
+car(0x22262c,16.5,5.6,-8,-1);car(0xd9a94e,13.9,4.6,26,1);car(0xe8ecf0,16.5,6.4,30,-1);
+// 绿植：行道树 + 灌木 + 花坛
+const trunkM=new THREE.MeshStandardMaterial({color:0x4a3421,roughness:.9});
+const leafM=[0x2e7d4f,0x35965f,0x27734a,0x3fae6a].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.9}));
+function tree(x,z,s=1){cyl(.09*s,.13*s,1.1*s,trunkM,x,.55*s,z,ext,10);
+ const lm=leafM[Math.floor(Math.random()*4)];
+ sph(.75*s,lm,x,1.65*s,z,ext);sph(.52*s,lm,x+.45*s,1.3*s,z+.2*s,ext);sph(.48*s,lm,x-.45*s,1.35*s,z-.15*s,ext);}
+for(let x=-27;x<=27;x+=4.5){if(Math.abs(x)>4)tree(x,11.9,1+Math.random()*.35);}
+for(let x=-27;x<=27;x+=5.4)tree(x,18.6,.95+Math.random()*.3);
+[[-10,7],[-16,7],[-10,2],[10,7],[16,7],[10,2],[-9,-3],[9,-3],[-16,-4],[16,-4]].forEach(([x,z])=>tree(x,z,1.15));
+for(let x=-8;x<=8;x+=2){if(Math.abs(x)>3.4){sph(.42,leafM[1],x,.32,D/2+3.4,ext);}}
+// 路灯
+function lampPost(x,z){cyl(.05,.06,3.2,M.metal,x,1.6,z,ext,10);
+ sph(.16,new THREE.MeshBasicMaterial({color:0xffdf9e}),x,3.3,z,ext);
+ const pl=new THREE.PointLight(0xffc978,7,9);pl.position.set(x,3.3,z);ext.add(pl);}
+for(let x=-24;x<=24;x+=8){lampPost(x,12.3);lampPost(x+4,18.1);}
+// 点大楼进入的隐形热区
+const buildingHit=box(W+.6,10.2,D+1,new THREE.MeshBasicMaterial({visible:false}),0,4.8,.4,scene,false);
+buildingHit.userData.enterBuilding=true;clickables.push(buildingHit);
+
 // 地面倒影感
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,40),
  new THREE.MeshStandardMaterial({color:0x0a0c0f,roughness:.25,metalness:.6}));
@@ -305,16 +401,17 @@ renderer.domElement.addEventListener('pointerup',e=>{
  ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);
  ray.setFromCamera(ptr,camera);
  const hit=ray.intersectObjects(clickables,false)[0];
- if(hit&&hit.object.userData.info)showCard(hit.object.userData.info);
+ if(hit&&hit.object.userData.enterBuilding&&view==='pano'){setView('1');return}
+ if(view!=='pano'&&hit&&hit.object.userData.info)showCard(hit.object.userData.info);
 });
 /* 拖动环绕 */
-let drag=null,theta=0,phi=.42,dist=18.5;
+let drag=null,theta=.42,phi=.34,dist=31;
 renderer.domElement.addEventListener('pointerdown',e=>drag={x:e.clientX,y:e.clientY});
 addEventListener('pointermove',e=>{if(!drag||patrolOn)return;
  theta-=(e.clientX-drag.x)*.004;phi=Math.min(1.05,Math.max(.12,phi-(e.clientY-drag.y)*.003));
  drag={x:e.clientX,y:e.clientY};});
 addEventListener('pointerup',()=>drag=null);
-addEventListener('wheel',e=>{dist=Math.min(26,Math.max(10,dist+e.deltaY*.02))},{passive:true});
+addEventListener('wheel',e=>{dist=Math.min(44,Math.max(9,dist+e.deltaY*.02))},{passive:true});
 
 /* 待拍板 */
 const pending=[
@@ -336,6 +433,49 @@ const toastEl=document.getElementById('toast');let toastTimer;
 function toast(t){toastEl.textContent=t;toastEl.style.display='block';
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.style.display='none',2600)}
 
+
+/* ---------- 视图：全景入口 / 一二三层 ---------- */
+let view='pano',camTgtGoal=new THREE.Vector3(0,4.2,0);
+const viewCfg={
+ pano:{title:'豪华办公大楼 · 全景',theta:.42,phi:.34,dist:31,tgt:[0,4.2,0],ext:true,bg:0x0b1626,fog:[42,95]},
+ '1':{title:'一层 · 执行层',theta:0,phi:.30,dist:16.5,tgt:[0,1.3,0],ext:false,bg:0x07090c,fog:[26,46]},
+ '2':{title:'二层 · 运营层',theta:0,phi:.30,dist:16.5,tgt:[0,4.4,0],ext:false,bg:0x07090c,fog:[26,46]},
+ '3':{title:'三层 · 董事长层',theta:0,phi:.30,dist:16.5,tgt:[0,7.5,0],ext:false,bg:0x07090c,fog:[26,46]},
+};
+function setView(v){
+ view=v;const c=viewCfg[v];
+ theta=c.theta;phi=c.phi;dist=(innerWidth<700&&v==='pano')?38:c.dist;
+ camTgtGoal.set(...c.tgt);ext.visible=c.ext;
+ scene.background.setHex(c.bg);scene.fog.color.setHex(c.bg);
+ scene.fog.near=c.fog[0];scene.fog.far=c.fog[1];
+ document.getElementById('title').textContent=c.title;
+ document.querySelectorAll('.viewbtn').forEach(b=>{
+  const on=b.dataset.view===v;b.classList.toggle('on',on);b.classList.toggle('ghost',!on);});
+ card.classList.remove('show');
+ if(v==='pano')toast('豪华办公大楼区 · 点大楼进入室内');
+ else toast(c.title+' · 点工位看详情');
+}
+document.querySelectorAll('.viewbtn').forEach(b=>b.onclick=()=>{patrolOn=false;patrolBtn.textContent='▶ 巡视一圈';setView(b.dataset.view)});
+
+/* ---------- Muse 派活看板 ---------- */
+const tasks=[
+ ['GPT','真接入 · 8000API','壹原始下一条文案+分镜','进行中','b-work','Muse 派活 → GPT 写 → Muse 审核渲染'],
+ ['Muse 总经理','真接入 · 总控','拆需求、审核、发布与汇报','进行中','b-work','老大拍板后才发布'],
+ ['小狸 · 自媒体','内部 Agent','盯壹原始数据与评论','进行中','b-work','播放 13,000 · 评论每小时自动回复'],
+ ['阿鹦 · 社交','内部 Agent','微信桥值守、同步结果','进行中','b-work','漏消息请老大重发原话'],
+ ['橘座 · 购物','内部 Agent','德佑湿巾挂车准备','卡住','b-block','等小猪佩琪实名拍板'],
+ ['信使 · 邮箱','内部 Agent','Gmail 每日读邮件','等拍板','b-wait','等老大授权'],
+ ['灵灵 · 灵感','内部 Agent','传奇选题池','进行中','b-work','地图分期解锁备稿已备'],
+ ['头狼 · 创业','内部 Agent','赚钱三条路排优先级','进行中','b-work','商单 / 带货佣金 / 壹原始占位'],
+ ['豆包','未接入','—','未接入','b-off','无接口，不派活不假装'],
+ ['DeepSeek','未接入','—','未接入','b-off','无接口，不派活不假装'],
+];
+document.getElementById('tasks').innerHTML=tasks.map(([who,acc,task,st,cls,note])=>
+ `<div class="item"><b>${who}</b> <span class="badge ${cls}">${st}</span><br>接入：${acc}<br>任务：${task}<br><span style="color:#9fb0a8">${note}</span></div>`).join('');
+const board=document.getElementById('board');
+document.getElementById('boardBtn').onclick=()=>board.style.display='block';
+document.getElementById('boardClose').onclick=()=>board.style.display='none';
+
 /* 巡视：一楼工位 → 大屏停3秒 → 二楼 → 三楼 */
 let patrolOn=false,patrolT=0;
 const stops=[
@@ -349,7 +489,7 @@ let stopIdx=0,phase='move',phaseT=0,fromP=new THREE.Vector3(),fromT=new THREE.Ve
 const patrolBtn=document.getElementById('patrol');
 patrolBtn.onclick=()=>{
  if(patrolOn){patrolOn=false;patrolBtn.textContent='▶ 巡视一圈';toast('已停止巡视 · 回全景');return}
- patrolOn=true;stopIdx=0;phase='move';phaseT=0;
+ setView('1');patrolOn=true;stopIdx=0;phase='move';phaseT=0;
  fromP.copy(camera.position);fromT.copy(camTgt);
  patrolBtn.textContent='■ 停止巡视 · 回全景';card.classList.remove('show');sheet.classList.remove('show');
 };
@@ -375,7 +515,7 @@ function clock(){const d=new Date();
 clock();setInterval(clock,30000);
 function resize(){renderer.setSize(innerWidth,innerHeight);
  camera.aspect=innerWidth/innerHeight;
- if(camera.aspect<.8)dist=Math.max(dist,21);
+ if(camera.aspect<.8&&view==='pano')dist=Math.max(dist,38);
  camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 const clk=new THREE.Clock();
@@ -388,15 +528,17 @@ function animate(){
   u.head.position.y=.92+Math.sin(t*2.1+u.phase)*.018;
   u.lamp.scale.setScalar(1+Math.sin(t*3.4+u.phase)*.22);
  });
+ cars.forEach(c=>{c.g.position.x+=c.speed*dt;if(c.g.position.x>34)c.g.position.x=-34;if(c.g.position.x<-34)c.g.position.x=34;});
+ spray.scale.y=1.5+Math.sin(t*5)*.25;
  if(patrolOn)tickPatrol(dt);
  else{
   const target=new THREE.Vector3(
-   Math.sin(theta)*Math.cos(phi)*dist,3.4+Math.sin(phi)*dist*.62,Math.cos(theta)*Math.cos(phi)*dist);
-  camera.position.lerp(target,.06);camTgt.lerp(new THREE.Vector3(0,3.4,0),.06);
+   Math.sin(theta)*Math.cos(phi)*dist,camTgtGoal.y+Math.sin(phi)*dist*.62,Math.cos(theta)*Math.cos(phi)*dist);
+  camera.position.lerp(target,.06);camTgt.lerp(camTgtGoal,.06);
  }
  camera.lookAt(camTgt);
  renderer.render(scene,camera);
 }
 animate();
-showCard(bigScreen.userData);
+setView('pano');
 </script></body></html>
