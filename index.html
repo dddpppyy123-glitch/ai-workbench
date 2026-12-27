@@ -65,7 +65,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <div id="toast"></div>
 <div id="card"><h2 id="cName"></h2><span class="badge" id="cBadge"></span><button id="close">× 关闭</button>
- <div class="meta" id="cMeta"></div><p id="cDesc"></p><div class="quote" id="cQuote"></div><div id="chatBox"><div id="chatMsgs"></div><div id="chatRow"><input id="chatInput" placeholder="跟他说句话…" enterkeyhint="send"><button id="chatMic" title="语音转文字" style="background:#1c242c;color:#fff;border:1px solid #39424a;border-radius:99px;padding:0 14px;font-size:18px">🎤</button><button id="chatSend">发送</button></div></div></div>
+ <div class="meta" id="cMeta"></div><p id="cDesc"></p><div class="quote" id="cQuote"></div><div id="chatBox"><div id="chatMsgs"></div><div id="chatRow"><input id="chatInput" placeholder="跟他说句话…" enterkeyhint="send"><button id="chatMic" title="语音转文字" style="background:linear-gradient(180deg,#ff8a5c,#e85d2a);color:#fff;border:2px solid #ffd9c4;border-radius:99px;padding:0 18px;font-size:20px;font-weight:800;box-shadow:0 0 14px rgba(232,93,42,.8)">🎤 说话</button><button id="chatSend">发送</button></div></div></div>
 <div id="sheet"><button id="sheetClose">×</button><h2>等你拍板</h2><div class="sub">点开只看，不自动执行——批完回指挥台说一声，Muse 再动手。</div><div id="items"></div></div>
 <div id="board" style="position:fixed;inset:auto 0 0 0;max-height:76vh;overflow:auto;z-index:8;background:rgba(11,13,16,.97);border-top:1px solid #8a6a2f;border-radius:20px 20px 0 0;padding:18px 18px 30px;display:none">
 <button id="boardClose" style="float:right;background:none;border:none;color:#9aa3ab;font-size:20px">×</button>
@@ -681,15 +681,23 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 <div id="meetPanel" style="position:fixed;inset:auto 0 0 0;height:82vh;z-index:10;background:rgba(11,13,16,.98);border-top:1px solid #8a6a2f;border-radius:20px 20px 0 0;padding:16px 16px 26px;display:none;flex-direction:column">
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
 <div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse总经理 · GPT（已接通）· 豆包（未接入）· DeepSeek（未接入）</div>
-<div id="meetMsgs" style="flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px"></div>
-<div style="display:flex;gap:8px;margin-top:10px"><input id="meetInput" placeholder="在会议室发话，GPT会回复…" enterkeyhint="send" style="flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:12px 14px;font-size:15px"><button id="meetMic" title="语音转文字" style="background:#1c242c;color:#fff;border:1px solid #39424a;border-radius:99px;padding:0 14px;font-size:18px">🎤</button><button id="meetSend" style="background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800">发送</button></div>
+
+<div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
+<div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
+<div class="seat" data-who="Muse" style="position:absolute;left:50%;top:6px;transform:translateX(-50%);text-align:center;width:38%"><div class="bubble" id="bub-Muse" style="background:#fff;color:#222;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">老大发话，我派活</div><div style="font-size:38px">🤖</div><b style="font-size:12px;color:#f6d488">Muse总经理</b></div>
+<div class="seat" data-who="GPT" style="position:absolute;left:4px;top:34%;text-align:center;width:34%"><div class="bubble" id="bub-GPT" style="background:#fff;color:#222;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">已接通，待命</div><div style="font-size:38px">🧠</div><b style="font-size:12px;color:#7ee2a8">GPT·已接通</b></div>
+<div class="seat" data-who="豆包" style="position:absolute;right:4px;top:34%;text-align:center;width:34%"><div class="bubble" id="bub-豆包" style="background:#3a3f45;color:#cfd6dc;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">未接入</div><div style="font-size:38px;filter:grayscale(1);opacity:.6">🫘</div><b style="font-size:12px;color:#9aa3ab">豆包·未接入</b></div>
+<div class="seat" data-who="DeepSeek" style="position:absolute;left:50%;bottom:4px;transform:translateX(-50%);text-align:center;width:42%"><div class="bubble" id="bub-DeepSeek" style="background:#3a3f45;color:#cfd6dc;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">未接入</div><div style="font-size:34px;filter:grayscale(1);opacity:.6">🐋</div><b style="font-size:12px;color:#9aa3ab">DeepSeek·未接入</b></div>
+</div>
+<div id="meetMsgs" style="flex:1;min-height:90px;overflow:auto;display:flex;flex-direction:column;gap:8px"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="meetInput" placeholder="在会议室发话，GPT会回复…" enterkeyhint="send" style="flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:12px 14px;font-size:15px"><button id="meetMic" title="语音转文字" style="background:linear-gradient(180deg,#ff8a5c,#e85d2a);color:#fff;border:2px solid #ffd9c4;border-radius:99px;padding:0 20px;font-size:22px;font-weight:800;box-shadow:0 0 14px rgba(232,93,42,.8)">🎤 说话</button><button id="meetSend" style="background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800">发送</button></div>
 </div>
 <script>
 (function(){
  const mp=document.getElementById('meetPanel'),mm=document.getElementById('meetMsgs'),mi=document.getElementById('meetInput');
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。GPT已接通真回复；豆包、DeepSeek还没接口，不假装发言。'},{r:'them',t:'Muse总经理：老大发话，我派活，GPT先答。'}];
- function render(){mm.innerHTML=hist.map(m=>'<div class="msg '+m.r+'">'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-60)))}catch(e){}}
+ function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT：'));if(g)bubble('GPT',g.t.slice(4));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse总经理：/,''));mm.innerHTML=hist.map(m=>'<div class="msg '+m.r+'">'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-60)))}catch(e){}}
  document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render()};
  document.getElementById('meetClose').onclick=()=>mp.style.display='none';
  function send(){
@@ -715,14 +723,19 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  function bind(btnId,inputId){
   const b=document.getElementById(btnId),inp=document.getElementById(inputId);
   if(!b||!inp)return;
+  const hint=inp.placeholder;let rec=null,listening=false;
+  function stopUI(msg){listening=false;rec=null;b.textContent='🎤';b.style.background='#1c242c';inp.placeholder=msg||hint}
   b.onclick=()=>{
-   if(!SR){inp.placeholder='此浏览器不支持语音识别，请用手机键盘自带语音输入';inp.focus();alert('当前浏览器不支持语音转文字，请点输入框用手机键盘的语音按钮说话。');return}
-   const r=new SR();r.lang='zh-CN';r.interimResults=true;r.continuous=false;
-   b.textContent='🔴';inp.placeholder='正在听，请说话…';
-   r.onresult=e=>{let t='';for(const res of e.results)t+=res[0].transcript;inp.value=t};
-   r.onerror=()=>{b.textContent='🎤';inp.placeholder='没听清，再点麦克风重试'};
-   r.onend=()=>{b.textContent='🎤';if(inp.value)inp.placeholder='已转成文字，点发送'};
-   try{r.start()}catch(e){b.textContent='🎤'}
+   if(listening&&rec){try{rec.stop()}catch(e){}return}
+   if(!SR){inp.placeholder='点输入框，用手机键盘的🎤说话转文字';inp.focus();return}
+   const base=inp.value?inp.value.replace(/\s+$/,'')+' ':'';
+   let finalText='';
+   const r=new SR();rec=r;r.lang='zh-CN';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+   r.onstart=()=>{listening=true;b.textContent='⏹';b.style.background='#7a1f1f';inp.placeholder='正在听…说完再点⏹停止'};
+   r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t;else interim+=t}inp.value=base+finalText+interim};
+   r.onerror=e=>{const m=e.error==='not-allowed'||e.error==='service-not-allowed'?'麦克风没授权，允许后再点🎤':e.error==='no-speech'?'没听见声音，再点🎤重试':e.error==='network'?'语音识别网络不通，可用手机键盘🎤':'没听清，再点🎤重试';stopUI(m)};
+   r.onend=()=>{if(listening||rec===r)stopUI(inp.value.trim()?'已转成文字，检查后点发送':hint)};
+   try{r.start()}catch(e){stopUI('语音启动失败，再点🎤重试')}
   };
  }
  bind('meetMic','meetInput');bind('chatMic','chatInput');
