@@ -59,7 +59,7 @@ button{font-family:inherit;cursor:pointer}
  <button class="pill viewbtn ghost" data-view="2">二层</button>
  <button class="pill viewbtn ghost" data-view="3">三层</button>
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill" id="meetBtn">🏢 会议室群聊</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 </div>
@@ -677,4 +677,35 @@ if(isiOS&&!standalone){tip.textContent='点浏览器分享按钮，再点“添�
 btn.onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;bar.classList.remove('show')}else if(isiOS){tip.textContent='在Safari底部点分享图标 ↑，下滑选“添加到主屏幕”'}else{tip.textContent='点浏览器右上角菜单，选“安装应用/添加到主屏幕”'}};
 document.getElementById('installClose').onclick=()=>{bar.classList.remove('show');localStorage.setItem('installDismissed','1')};
 window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
-</script></body></html>
+</script>
+<div id="meetPanel" style="position:fixed;inset:auto 0 0 0;height:82vh;z-index:10;background:rgba(11,13,16,.98);border-top:1px solid #8a6a2f;border-radius:20px 20px 0 0;padding:16px 16px 26px;display:none;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
+<div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse总经理 · GPT（已接通）· 豆包（未接入）· DeepSeek（未接入）</div>
+<div id="meetMsgs" style="flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="meetInput" placeholder="在会议室发话，GPT会回复…" enterkeyhint="send" style="flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:12px 14px;font-size:15px"><button id="meetSend" style="background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800">发送</button></div>
+</div>
+<script>
+(function(){
+ const mp=document.getElementById('meetPanel'),mm=document.getElementById('meetMsgs'),mi=document.getElementById('meetInput');
+ let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
+ if(!hist.length)hist=[{r:'sys',t:'会议开始。GPT已接通真回复；豆包、DeepSeek还没接口，不假装发言。'},{r:'them',t:'Muse总经理：老大发话，我派活，GPT先答。'}];
+ function render(){mm.innerHTML=hist.map(m=>'<div class="msg '+m.r+'">'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-60)))}catch(e){}}
+ document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render()};
+ document.getElementById('meetClose').onclick=()=>mp.style.display='none';
+ function send(){
+  const text=mi.value.trim();if(!text)return;mi.value='';
+  hist.push({r:'me',t:'老大：'+text});hist.push({r:'sys',t:'豆包：未接入，不发言。DeepSeek：未接入，不发言。'});hist.push({r:'them',t:'GPT 正在想…'});render();
+  const cid=Date.now()+'-'+Math.random().toString(36).slice(2,8);
+  const done=t=>{hist[hist.length-1]={r:'them',t:'GPT：'+t};render()};
+  fetch('https://webhook.site/22c9163e-27ad-40b7-8e9e-945f0da693c2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})})
+  .then(()=>{let tries=0;const iv=setInterval(async()=>{if(++tries>22){clearInterval(iv);done('回复已同步到微信，页面没拉到。');return}
+   try{const u='https://api.allorigins.win/raw?url='+encodeURIComponent('https://webhook.site/token/a0231969-b89f-4861-9e6c-0b3387b1ca1e/requests?sorting=newest');
+   const r=await fetch(u);const j=await r.json();
+   for(const item of (j.data||[])){try{const m=JSON.parse(item.content);if(m.id===cid){clearInterval(iv);done(m.text);return}}catch(e){}}}catch(e){}},8000)})
+  .catch(()=>done('发送失败，检查网络再试。'));
+ }
+ document.getElementById('meetSend').onclick=send;
+ mi.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+})();
+</script>
+</body></html>
