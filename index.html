@@ -59,7 +59,7 @@ button{font-family:inherit;cursor:pointer}
  <button class="pill viewbtn ghost" data-view="2">二层</button>
  <button class="pill viewbtn ghost" data-view="3">三层</button>
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill" id="meetBtn">🏢 会议室群聊</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill" id="meetBtn">🏢 会议室群聊</button><button class="pill ghost" id="verBtn">v1.2 更新记录</button><button class="pill" id="ttsBtn">🔊 朗读开</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 </div>
@@ -667,7 +667,7 @@ animate();
 setView('pano');
 const _ld=document.getElementById('loading');if(_ld)_ld.remove();
 </script><script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator){/* no SW cache */}
 let deferredPrompt=null;const bar=document.getElementById('installBar'),btn=document.getElementById('installBtn'),tip=document.getElementById('installTip');
 const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
 if(!standalone&&!localStorage.getItem('installDismissed')){setTimeout(()=>bar.classList.add('show'),1200)}
@@ -687,10 +687,10 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 <div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
 <div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
 <div id="bub-老大" style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:3;background:#d9a94e;color:#241a08;border-radius:12px;padding:5px 10px;font-size:11px;font-weight:700;max-width:44%;text-align:center">老大：等你发话</div>
-<div class="seat" data-who="Muse" style="position:absolute;left:50%;top:6px;transform:translateX(-50%);text-align:center;width:38%"><div class="bubble" id="bub-Muse" style="background:#fff;color:#222;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">老大发话，我派活</div><div style="width:52px;height:52px;margin:auto;border-radius:50%;background:#d97757;color:#fff;font-size:30px;line-height:52px;font-weight:900">✳</div><b style="font-size:12px;color:#f6d488">Muse总经理</b></div>
-<div class="seat" data-who="GPT" style="position:absolute;left:4px;top:34%;text-align:center;width:34%"><div class="bubble" id="bub-GPT" style="background:#fff;color:#222;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">已接通，待命</div><div style="width:52px;height:52px;margin:auto;border-radius:50%;background:#10a37f;color:#fff;font-size:24px;line-height:52px;font-weight:900">GPT</div><b style="font-size:12px;color:#7ee2a8">GPT·已接通</b></div>
-<div class="seat" data-who="豆包" style="position:absolute;right:4px;top:34%;text-align:center;width:34%"><div class="bubble" id="bub-豆包" style="background:#3a3f45;color:#cfd6dc;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">未接入</div><div style="width:52px;height:52px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#4e6ef2,#00c2a8);color:#fff;font-size:20px;line-height:52px;font-weight:900;opacity:.65">豆包</div><b style="font-size:12px;color:#9aa3ab">豆包·未接入</b></div>
-<div class="seat" data-who="DeepSeek" style="position:absolute;left:50%;bottom:4px;transform:translateX(-50%);text-align:center;width:42%"><div class="bubble" id="bub-DeepSeek" style="background:#3a3f45;color:#cfd6dc;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">未接入</div><div style="width:52px;height:52px;margin:auto;border-radius:50%;background:#4d6bfe;color:#fff;font-size:22px;line-height:52px;font-weight:900;opacity:.65">DS</div><b style="font-size:12px;color:#9aa3ab">DeepSeek·未接入</b></div>
+<div class="seat" data-who="Muse" style="position:absolute;left:50%;top:6px;transform:translateX(-50%);text-align:center;width:38%"><div class="bubble" id="bub-Muse" style="background:#fff;color:#222;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">老大发话，我派活</div><div style="width:52px;height:52px;margin:auto;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="https://cdn.jsdelivr.net/npm/@memohai/icon@1.0.3/icons/meta-color.svg" style="width:40px;height:40px;border-radius:9px" alt=""></div><b style="font-size:12px;color:#f6d488">Muse总经理</b></div>
+<div class="seat" data-who="GPT" style="position:absolute;left:4px;top:34%;text-align:center;width:34%"><div class="bubble" id="bub-GPT" style="background:#fff;color:#222;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">已接通，待命</div><div style="width:52px;height:52px;margin:auto;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="https://cdn.jsdelivr.net/npm/@memohai/icon@1.0.3/icons/openai.svg" style="width:40px;height:40px;border-radius:9px" alt=""></div><b style="font-size:12px;color:#7ee2a8">GPT·已接通</b></div>
+<div class="seat" data-who="豆包" style="position:absolute;right:4px;top:34%;text-align:center;width:34%"><div class="bubble" id="bub-豆包" style="background:#3a3f45;color:#cfd6dc;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">未接入</div><div style="width:52px;height:52px;margin:auto;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="https://cdn.jsdelivr.net/npm/@memohai/icon@1.0.3/icons/doubao-color.svg" style="width:40px;height:40px;border-radius:9px" alt=""></div><b style="font-size:12px;color:#9aa3ab">豆包·未接入</b></div>
+<div class="seat" data-who="DeepSeek" style="position:absolute;left:50%;bottom:4px;transform:translateX(-50%);text-align:center;width:42%"><div class="bubble" id="bub-DeepSeek" style="background:#3a3f45;color:#cfd6dc;border-radius:12px;padding:5px 8px;font-size:11px;min-height:26px;margin-bottom:3px">未接入</div><div style="width:52px;height:52px;margin:auto;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center"><img src="https://cdn.jsdelivr.net/npm/@memohai/icon@1.0.3/icons/deepseek-color.svg" style="width:40px;height:40px;border-radius:9px" alt=""></div><b style="font-size:12px;color:#9aa3ab">DeepSeek·未接入</b></div>
 </div>
 <div style="display:flex;gap:8px;margin-top:10px"><input id="meetInput" placeholder="在会议室发话，GPT会回复…" enterkeyhint="send" style="flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:12px 14px;font-size:15px"><button id="meetMic" title="语音转文字" style="background:linear-gradient(180deg,#ff8a5c,#e85d2a);color:#fff;border:2px solid #ffd9c4;border-radius:99px;padding:0 20px;font-size:22px;font-weight:800;box-shadow:0 0 14px rgba(232,93,42,.8)">🎤 说话</button><button id="meetSend" style="background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800">发送</button></div>
 </div>
@@ -706,7 +706,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
   const text=mi.value.trim();if(!text)return;mi.value='';
   hist.push({r:'me',t:'老大：'+text});hist.push({r:'sys',t:'豆包：未接入，不发言。DeepSeek：未接入，不发言。'});hist.push({r:'them',t:'GPT 正在想…'});render();
   const cid=Date.now()+'-'+Math.random().toString(36).slice(2,8);
-  const done=t=>{hist[hist.length-1]={r:'them',t:'GPT：'+t};render()};
+  const done=t=>{hist[hist.length-1]={r:'them',t:'GPT：'+t};render();if(window.speakAs)speakAs('GPT',t)};
   fetch('https://webhook.site/22c9163e-27ad-40b7-8e9e-945f0da693c2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})})
   .then(()=>{let tries=0;const iv=setInterval(async()=>{if(++tries>22){clearInterval(iv);done('回复已同步到微信，页面没拉到。');return}
    try{const u='https://api.allorigins.win/raw?url='+encodeURIComponent('https://webhook.site/token/a0231969-b89f-4861-9e6c-0b3387b1ca1e/requests?sorting=newest');
@@ -742,5 +742,58 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  }
  bind('meetMic','meetInput');bind('chatMic','chatInput');
 })();
+</script>
+
+<script>
+const APP_VERSION='1.2';
+const CHANGELOG=[
+ ['1.2','2026-12-28','语音朗读：各人不同声音；缓存彻底清，打开自动最新版'],
+ ['1.1','2026-12-28','四人图标换成本身图形；麦克风防卡死；名称 muse-ai办公楼；缩放修复；自动更新不用重加图标'],
+ ['1.0','2026-12-28','首版：办公楼、一二三层、会议室群聊、语音转文字、章程、每日汇报、放手机桌面']];
+document.getElementById('verBtn').onclick=()=>{
+ const ip=document.getElementById('infoPanel'),ib=document.getElementById('infoBody');
+ ib.innerHTML='<h2 style="margin:4px 0 12px">更新记录 · 当前 v'+APP_VERSION+'</h2>'+CHANGELOG.map(c=>'<div style="margin-bottom:14px"><b style="color:#f6d488">v'+c[0]+'</b> <span style="color:#9aa3ab">'+c[1]+'</span><div style="margin-top:4px;line-height:1.6">'+c[2]+'</div></div>').join('')+'<p style="color:#9aa3ab">以后每次更新版本号递增，打开自动刷新，不用删手机图标重加。</p>';
+ ip.style.display='block';};
+if('serviceWorker' in navigator){
+ 
+ let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload()});
+}
+</script>
+
+<script>
+(function(){
+ try{
+  var k='cacheCleanV11';
+  if(!localStorage.getItem(k)){
+   localStorage.setItem(k,'1');
+   var jobs=[];
+   if('serviceWorker' in navigator)jobs.push(navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))));
+   if(window.caches)jobs.push(caches.keys().then(ks=>Promise.all(ks.map(x=>caches.delete(x)))));
+   Promise.all(jobs).then(()=>{if(!location.search.includes('fresh'))location.replace(location.pathname+'?fresh='+Date.now())});
+  }
+ }catch(e){}
+})();
+</script>
+
+<script>
+window.__ttsOn=true;
+const VOICES={Muse:{pitch:.8,rate:1},GPT:{pitch:1.15,rate:1.02},'豆包':{pitch:1.4,rate:1.05},DeepSeek:{pitch:.6,rate:.95}};
+window.speakAs=function(who,text){
+ if(!window.__ttsOn||!window.speechSynthesis)return;
+ try{
+  const u=new SpeechSynthesisUtterance(text.replace(/^(GPT|Muse总经理|豆包|DeepSeek)：/,''));
+  u.lang='zh-CN';const v=VOICES[who]||VOICES.Muse;u.pitch=v.pitch;u.rate=v.rate;
+  const vs=speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.startsWith('zh'));
+  if(vs.length)u.voice=vs[{Muse:0,GPT:1,'豆包':2,DeepSeek:3}[who]%vs.length]||vs[0];
+  speechSynthesis.speak(u);
+ }catch(e){}
+};
+document.getElementById('ttsBtn').onclick=function(){
+ window.__ttsOn=!window.__ttsOn;
+ this.textContent=window.__ttsOn?'🔊 朗读开':'🔇 朗读关';
+ if(!window.__ttsOn&&window.speechSynthesis)speechSynthesis.cancel();
+ if(window.__ttsOn)speakAs('Muse','朗读已打开，老大能在手机听到我们说话了');
+};
 </script>
 </body></html>
