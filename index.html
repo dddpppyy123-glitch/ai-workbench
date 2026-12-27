@@ -485,17 +485,21 @@ async function sendChat(){
  const name=curInfo.name;
  if(name.includes('豆包')||name.includes('DeepSeek')){pushMsg('sys',name+' 还没接入，消息没发出去，不假装回复。接通后这里就能真聊。');return}
  if(name==='GPT'){
-   pushMsg('them','GPT 正在想…（Muse 中继，密钥在安全存储，不进网页）');
+   pushMsg('them','GPT 正在想…（Muse 中继，密钥在安全存储，不进网页；回复也会同步微信）');
    const cid=Date.now()+'-'+Math.random().toString(36).slice(2,8);
    const done=(r,t)=>{const h=hist();h[h.length-1]={r,t};saveHist(h);renderChat()};
-   const timer=setTimeout(()=>done('sys','GPT 还没回，可能 Muse 中继忙，稍后再发一次。'),180000);
-   const loadMqtt=window.mqtt?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
-   loadMqtt.then(()=>{
-     const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
-     client.on('connect',()=>{client.subscribe('muse-gpt-f6858c571a355722fde1cb08-reply');client.publish('muse-gpt-f6858c571a355722fde1cb08',JSON.stringify({id:cid,text}),{retain:true});});
-     client.on('message',(tp,payload)=>{try{const m=JSON.parse(payload.toString());if(m.id!==cid)return;clearTimeout(timer);client.end();done('them',m.text)}catch(e){}});
-     client.on('error',()=>{clearTimeout(timer);done('sys','GPT 通道连接失败，检查网络再试。')});
-   }).catch(()=>{clearTimeout(timer);done('sys','GPT 通道加载失败，检查网络再试。')});
+   fetch('https://webhook.site/22c9163e-27ad-40b7-8e9e-945f0da693c2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,text})})
+   .then(()=>{
+     let tries=0;
+     const iv=setInterval(async()=>{
+       if(++tries>22){clearInterval(iv);done('sys','GPT 回复已同步到微信，页面这边没拉到，稍后再发一次。');return}
+       try{
+         const u='https://api.allorigins.win/raw?url='+encodeURIComponent('https://webhook.site/token/a0231969-b89f-4861-9e6c-0b3387b1ca1e/requests?sorting=newest');
+         const r=await fetch(u);const j=await r.json();
+         for(const item of (j.data||[])){try{const m=JSON.parse(item.content);if(m.id===cid){clearInterval(iv);done('them',m.text);return}}catch(e){}}
+       }catch(e){}
+     },8000);
+   }).catch(()=>done('sys','发送失败，检查网络再试。'));
    return;
  }
  if(name.includes('Muse')){pushMsg('them','收到，老大。这页是工作台，真正执行回主聊天或微信喊我，我马上干。');return}
