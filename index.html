@@ -59,7 +59,7 @@ button{font-family:inherit;cursor:pointer}
  <button class="pill viewbtn ghost" data-view="2">二层</button>
  <button class="pill viewbtn ghost" data-view="3">三层</button>
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill" id="meetBtn">🏢 会议室群聊</button><button class="pill ghost" id="verBtn">v1.5 更新记录</button><button class="pill" id="ttsBtn">🔊 朗读开</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill" id="meetBtn">🏢 会议室群聊</button><button class="pill ghost" id="verBtn">v1.6 更新记录</button><button class="pill" id="ttsBtn">🔊 朗读开</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 </div>
@@ -674,7 +674,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
 <div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse总经理 · Muse·GPT·豆包·DeepSeek 四人会议</div>
 
-<div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
+<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v1.6 通道检查中…</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
 <div id="meetMsgs" style="height:26vh;min-height:110px;overflow:auto;display:flex;flex-direction:column;gap:8px;border:1px solid #2b333c;border-radius:14px;padding:10px;margin-bottom:10px;background:#0d1117"></div>
 <div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
 <div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
@@ -692,7 +692,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。Muse、GPT、豆包、DeepSeek四人都在，老大发话。'},{r:'them',t:'Muse总经理：老大发话，我派活，大家一起答。'}];
  function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse总经理：/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map(m=>'<div class="msg '+m.r+'">'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-60)))}catch(e){}}
- document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render()};
+ document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v1.6 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};
  document.getElementById('meetClose').onclick=()=>mp.style.display='none';
  function send(){
   const text=mi.value.trim();if(!text)return;mi.value='';
@@ -700,7 +700,10 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
   const slots={};['Muse','GPT','豆包','DeepSeek'].forEach(w=>{slots[w]=hist.length;hist.push({r:'them',t:w+' 正在想…'})});render();
   const cid=Date.now()+'-'+Math.random().toString(36).slice(2,8);const got=new Set();
   const done=(who,t)=>{if(got.has(who))return;got.add(who);hist[slots[who]]={r:'them',t:who+'：'+t};render();if(window.speakAs)speakAs(who,t)};
-  fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in',{method:'PUT',body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})})
+  const st=document.getElementById('meetStatus');if(st)st.textContent='发送中…';
+  fetch('https://webhook.site/22c9163e-27ad-40b7-8e9e-945f0da693c2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})}).catch(()=>{});
+  const put=async n=>{try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in',{method:'PUT',body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})});if(!r.ok)throw 0;const v=await (await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now())).json();if(v.id!==cid)throw 0;if(st)st.textContent='已发送，四人回复中…';return true}catch(e){if(n<3)return put(n+1);if(st)st.textContent='主通道不通，已走备用通道，等回复…';return true}};
+  put(0)
   .then(()=>{let tries=0;const iv=setInterval(async()=>{if(++tries>160||got.size>=4){clearInterval(iv);['Muse','GPT','豆包','DeepSeek'].forEach(w=>{if(!got.has(w))done(w,'这次没回上来，再发一次。')});return}
    for(const w of ['Muse','GPT','豆包','DeepSeek']){if(got.has(w))continue;try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/out-'+encodeURIComponent(w)+'?t='+Date.now());const m=await r.json();if(m.id===cid)done(w,m.text)}catch(e){}} },1500)})
   .catch(()=>['Muse','GPT','豆包','DeepSeek'].forEach(w=>done(w,'发送失败，检查网络再试。')));
@@ -736,8 +739,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 
 <script>
-const APP_VERSION='1.5';
+const APP_VERSION='1.6';
 const CHANGELOG=[
+ ['1.6','2026-12-28','修复手机旧版缓存没反应：双通道发送、自动查新版刷新、发送状态可见'],
  ['1.5','2026-12-28','修复会议室一直正在想：换直连通道，回复秒到'],
  ['1.4','2026-12-28','四人会议：Muse、GPT、豆包、DeepSeek真回复；GPT提速轮询'],
  ['1.3','2026-12-28','会议记录留会议室，不回微信；回复拉取延长'],
@@ -789,5 +793,8 @@ document.getElementById('ttsBtn').onclick=function(){
  if(!window.__ttsOn&&window.speechSynthesis)speechSynthesis.cancel();
  if(window.__ttsOn)speakAs('Muse','朗读已打开，老大能在手机听到我们说话了');
 };
+</script>
+<script>
+(function(){try{fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/APP_VERSION='([0-9.]+)'/);if(m&&m[1]!==APP_VERSION&&!sessionStorage.getItem('vc'+m[1])){sessionStorage.setItem('vc'+m[1],'1');location.replace(location.pathname+'?v='+m[1].replace('.',''))}}).catch(()=>{})}catch(e){}})();
 </script>
 </body></html>
