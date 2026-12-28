@@ -2,7 +2,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>3D muse-ai办公楼 · Muse AI 公司</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=30"><link rel="icon" type="image/png" href="icon-192.png?v=30">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=31"><link rel="icon" type="image/png" href="icon-192.png?v=31">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#07090c;color:#f2ead8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -48,12 +48,12 @@ button{font-family:inherit;cursor:pointer}
 .person-hit:active{background:rgba(246,212,136,.22);border-color:rgba(246,212,136,.9);transform:translate(-50%,-50%) scale(.96)}
 .person-hit .hit-name{position:absolute;left:50%;bottom:1px;transform:translateX(-50%);background:rgba(8,10,12,.68);color:#ffe9b0;border:1px solid rgba(246,212,136,.55);border-radius:99px;padding:2px 8px;font-size:11px;font-weight:800;line-height:1.35;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #000}
 #verBadge{display:inline-block;background:#d9a94e;color:#241a08;border-radius:99px;padding:1px 8px;font-weight:900;font-size:11px;vertical-align:1px}
-</style></head><body><div id="installBar"><img src="icon-192.png?v=30" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
+</style></head><body><div id="installBar"><img src="icon-192.png?v=31" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
 <div id="scene"></div><div id="hitLayer" aria-label="点人物互动"></div><div id="loading" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1626;color:#f6d488;font-size:18px;z-index:99">muse-ai办公楼加载中…</div>
 <div class="hud">
  <div class="kicker">MUSE &amp; CREW · AI 公司</div>
  <h1 id="title">muse-ai办公楼</h1>
- <div class="live"><span id="verBadge">v3.0</span> <b>● LIVE</b> <span id="clock"></span> · 共 14 位在线 · muse-ai办公楼 · 一二三层</div>
+ <div class="live"><span id="verBadge">v3.1</span> <b>● LIVE</b> <span id="clock"></span> · 共 14 位在线 · muse-ai办公楼 · 一二三层</div>
  <div id="tapHint">👆 点大楼/楼层直接进 · 点人物身上的名牌/身体就互动 · 🔊声音已开</div>
  <div class="stats">
   <span><i style="background:#37e08b"></i>正在干 <b>8</b></span>
@@ -73,7 +73,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="pills" id="moreRow" style="display:none;margin-top:6px">
  <button class="pill" id="empBtn">👥 员工名单（兜底）</button>
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v3.0 更新记录</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v3.1 更新记录</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 <script>
@@ -119,7 +119,7 @@ const dailyHTML=`<h2 style="color:#fff;margin:0 0 10px">📰 每日汇报 · 202
 <p><b style="color:#f3c96b">抖音（四喜丸子）</b><br>《为什么大家都想去玩壹原始？》播放 1.8 万、点赞 123、评论 105、收藏 32、分享 67。<br>《抢件装备就叫跑单？》播放 331、点赞 3、评论 18。<br>评论自动回复每小时一轮，最新一轮代回 1 条，未回复 0。</p>
 <p><b style="color:#f3c96b">多平台同步</b><br>微信视频号 3 条已发布公开。B站前两条已投稿，第三条《重点更新》已上传待确认提交。今日头条被“账号信息未完善/认证频繁”拦住，未发布。</p>
 <p><b style="color:#f3c96b">壹原始系列</b><br>第二部《世外桃源重点更新》已发抖音，播放 71、点赞 2。29 号 15:00 公测，1 月 8 日 18:00 正式开区。每天最少 2 部、防限流，封面带“壹原始”。</p>
-<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v3.0：重要一排+更多（名单兜底在更多里）；单击进楼层；点一下人物互动、人物有情绪自己聊天、豪华办公楼内部升级、走动去休息区、跨层走楼梯；三层秘书互动；回复朗读出声。</p>
+<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v3.1：重要一排+更多（名单兜底在更多里）；单击进楼层；点一下人物互动、人物有情绪自己聊天、豪华办公楼内部升级、走动去休息区、跨层走楼梯；三层秘书互动；回复朗读出声。</p>
 <p><b style="color:#f3c96b">等老大拍板</b><br>壹原始第二部备稿是否开工；带货号小猪佩琪实名与保证金；Gmail 授权；开源项目确认编号；头条账号完善。</p>`;
 const ip=document.getElementById('infoPanel'),ib=document.getElementById('infoBody');
 document.getElementById('charterBtn').onclick=()=>{ib.innerHTML=charterHTML;ip.style.display='block'};
@@ -1108,7 +1108,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
 <div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse· GPT · 豆包 · DeepSeek</div>
 
-<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v3.0 通道检查中…</div><div id="voiceStatus" style="font-size:12px;color:#f6d488;margin-bottom:6px">🔊 声音已开：点发送后回复会朗读出来，没声点顶部「声音开」试听</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
+<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v3.1 通道检查中…</div><div id="voiceStatus" style="font-size:12px;color:#f6d488;margin-bottom:6px">🔊 声音已开：点发送后回复会朗读出来，没声点顶部「声音开」试听</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
 <div id="meetMsgs" style="height:26vh;min-height:110px;overflow:auto;display:flex;flex-direction:column;gap:8px;border:1px solid #2b333c;border-radius:14px;padding:10px;margin-bottom:10px;background:#0d1117"></div>
 <div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
 <div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
@@ -1126,7 +1126,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。Muse、GPT、豆包、DeepSeek四人都在，老大发话。'},{r:'them',t:'Muse：老大发话，我派活，大家一起答。'}];
  function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse(总经理)?：/,'').replace(/^Muse[： ]/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map((m,i)=>'<div class="msg '+m.r+'"><span style="opacity:.55;font-size:10px">#'+(i+1)+'楼 </span>'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;const qc=document.getElementById('quoteCard');if(qc){const q=[...hist].reverse().find(m=>m.r==='them'&&!m.t.includes('正在想'));if(q)qc.textContent='💬 金句卡：'+q.t.slice(0,70)}try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}}
- const openMeet=()=>{if(window.unlockVoice)unlockVoice('会议室');mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v3.0 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
+ const openMeet=()=>{if(window.unlockVoice)unlockVoice('会议室');mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v3.1 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
  document.getElementById('meetClose').onclick=()=>mp.style.display='none';document.addEventListener('visibilitychange',()=>{if(document.hidden)render()});window.addEventListener('beforeunload',()=>{try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}});
  function send(){
   if(window.unlockVoice)unlockVoice('发送');
@@ -1159,19 +1159,53 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  function bind(btnId,inputId){
   const b=document.getElementById(btnId),inp=document.getElementById(inputId);
   if(!b||!inp)return;
-  const hint=inp.placeholder;let rec=null,listening=false,suppress=false;
-  inp.addEventListener('wb-sent',()=>{suppress=true;inp.value='';if(rec){try{rec.stop()}catch(e){}}setTimeout(()=>{suppress=false;if(!listening)inp.value=''},900)});
-  const idleLabel=b.textContent;function stopUI(msg){listening=false;rec=null;b.textContent=idleLabel;b.style.background=btnId==='meetMic'?'linear-gradient(180deg,#ff8a5c,#e85d2a)':'#1c242c';inp.placeholder=msg||hint}
+  const hint=inp.placeholder,idleLabel=b.textContent,idleBg=b.style.background;
+  let rec=null,listening=false,session=0,programmatic=false;
+  // 清空按钮：删干净且停识别，旧字绝不回填
+  const clr=document.createElement('button');clr.type='button';clr.textContent='✕';clr.title='清空重说';
+  clr.style.cssText='background:#2b2f34;color:#fff;border:1px solid #555;border-radius:99px;padding:0 13px;font-size:15px;font-weight:800';
+  inp.after(clr);
+  function setVal(v){programmatic=true;inp.value=v;programmatic=false}
+  function kill(){session++;if(rec){try{rec.abort()}catch(e){}rec=null}listening=false;b.textContent=idleLabel;b.style.background=idleBg}
+  clr.onclick=()=>{kill();setVal('');inp.placeholder='已清空，点🎤重新说';inp.focus()};
+  // 手动编辑/删除：一旦动手，立刻停识别并作废本轮结果，识别绝不覆盖
+  inp.addEventListener('input',()=>{if(programmatic)return;if(listening||rec){kill();inp.placeholder='已手动编辑，语音已停，不会覆盖'}});
+  // 发送后：清空+停识别+作废迟到结果
+  inp.addEventListener('wb-sent',()=>{kill();setVal('');inp.placeholder=hint});
+  function stopUI(msg){listening=false;rec=null;b.textContent=idleLabel;b.style.background=idleBg;if(msg)inp.placeholder=msg}
   b.onclick=()=>{
    if(listening&&rec){try{rec.stop()}catch(e){}return}
-   if(!SR){inp.placeholder='点输入框，用手机键盘的🎤说话转文字';inp.focus();return}
-   const base=inp.value?inp.value.replace(/\s+$/,'')+' ':'';
-   let finalText='';
-   const r=new SR();rec=r;r.lang='zh-CN';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
-   r.onstart=()=>{suppress=false;listening=true;b.textContent='⏹';b.style.background='#7a1f1f';inp.placeholder='正在听…说完再点⏹停止'};
-   r.onresult=e=>{if(suppress){inp.value='';return}let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t;else interim+=t}inp.value=base+finalText+interim};
-   r.onerror=e=>{const m=e.error==='not-allowed'||e.error==='service-not-allowed'?'麦克风没授权，允许后再点🎤':e.error==='no-speech'?'没听见声音，再点🎤重试':e.error==='network'?'语音识别网络不通，可用手机键盘🎤':'没听清，再点🎤重试';stopUI(m)};
-   r.onend=()=>{if(suppress){inp.value='';stopUI(hint);return}if(listening||rec===r)stopUI(inp.value.trim()?'已转成文字，检查后点发送':hint)};
+   if(!SR){inp.placeholder='此浏览器不支持语音，点输入框用手机键盘🎤';inp.focus();return}
+   kill();const my=++session;setVal(''); // 每次开始识别先清空，不带旧字
+   let finalText='',got=false;
+   const r=new SR();rec=r;r.lang='zh-CN';r.interimResults=true;r.continuous=false;r.maxAlternatives=3;
+   r.onstart=()=>{if(my!==session)return;listening=true;b.textContent='🔴 听着…点停';b.style.background='#7a1f1f';inp.placeholder='正在听：靠近手机、环境安静、说完自动停'};
+   r.onspeechstart=()=>{if(my===session)inp.placeholder='听到了，继续说…'};
+   r.onresult=e=>{
+    if(my!==session)return; // 迟到/旧轮结果直接丢弃
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const res=e.results[i];let best=res[0];
+      for(let j=1;j<res.length;j++)if((res[j].confidence||0)>(best.confidence||0))best=res[j];
+      if(res.isFinal)finalText+=best.transcript;else interim+=best.transcript;
+    }
+    got=!!(finalText||interim);
+    setVal(finalText+interim); // 只显示本轮，不拼旧文本
+   };
+   r.onerror=e=>{
+    if(my!==session||e.error==='aborted')return;
+    const m=e.error==='not-allowed'||e.error==='service-not-allowed'?'麦克风没授权：允许麦克风后再点🎤'
+      :e.error==='no-speech'?'没听见：靠近手机、环境安静，再点🎤'
+      :e.error==='network'?'识别网络不通：检查网络，或用手机键盘🎤'
+      :e.error==='audio-capture'?'没找到麦克风，检查权限后再点🎤'
+      :'没听清，再点🎤重试';
+    stopUI(m);
+   };
+   r.onend=()=>{
+    if(my!==session)return;
+    if(finalText)setVal(finalText);
+    stopUI(finalText?'识别好了，检查后点发送；不对点✕重说':(got?hint:'没听清：靠近手机再点🎤'));
+   };
    try{r.start()}catch(e){stopUI('语音启动失败，再点🎤重试')}
   };
  }
@@ -1180,9 +1214,10 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 
 <script>
-const APP_VERSION='3.0';
+const APP_VERSION='3.1';
 const CHANGELOG=[
- ['3.0','2026-12-28','点人物彻底修：不再靠3D点击猜测，每个人物身上盖HTML透明大按钮（80×108px、名牌可点），每帧跟随人物头部/身体，手指点到按钮直接开NPC对话框；页面顶部显示版本号v3.0，自动查新版刷新防缓存'],
+ ['3.1','2026-12-28','语音修：删除重说旧字不再回填（每次识别先清空、手动编辑/删除立刻停识别、发送后停识别并丢弃迟到结果、加✕清空按钮）；识别优化：中文、说完自动停、实时出字、多候选选最准、麦克风权限/没听清有提示，靠近手机环境安静识别更准'],
+ ['3.0','2026-12-28','点人物彻底修：不再靠3D点击猜测，每个人物身上盖HTML透明大按钮（80×108px、名牌可点），每帧跟随人物头部/身体，手指点到按钮直接开NPC对话框；页面顶部显示版本号v3.1，自动查新版刷新防缓存'],
  ['2.9','2026-12-28','点人物修好：手机双击不了，改单击人物/名牌直接开NPC对话框，热区放大、点附近也算、点中暂停走动、防双击缩放；人物有情绪（开心/忙碌/累/兴奋，头顶气泡+姿态变化），员工自己一来一回聊天，头顶气泡跟随移动，不用触发；办公楼扩大豪华升级：楼体更宽气派、大堂前台水晶吊灯、红毯金边、工位区地毯绿植、会议室/休息区升级、总裁办公室+秘书位、玻璃幕墙金色立柱，空间宽敞不挤'],
  ['2.8','2026-12-28','修员工名单兜底：名单脚本移到面板之后绑定，点名字必开NPC对话框（此前 empClose 未加载报错导致名字点击没绑上）'],
  ['2.7','2026-12-28','双击人物本体互动：单击人物只选中（脚下金圈+提示再双击），双击人物/名牌打开NPC对话框；顶部去掉员工互动入口，员工名单兜底收进「更多」里'],
