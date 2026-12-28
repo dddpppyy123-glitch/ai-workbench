@@ -2,7 +2,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>3D muse-ai办公楼 · Muse AI 公司</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=32"><link rel="icon" type="image/png" href="icon-192.png?v=32">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=33"><link rel="icon" type="image/png" href="icon-192.png?v=33">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#07090c;color:#f2ead8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -56,12 +56,12 @@ h1{font-weight:700;letter-spacing:.12em}
 #card,#sheet{border-color:rgba(191,160,95,.35);backdrop-filter:blur(14px)}
 .bar button{font-weight:700;letter-spacing:.04em}
 .person-hit .hit-name{background:rgba(10,11,13,.72);border-color:rgba(191,160,95,.45);color:#efe3c2;font-weight:600}
-</style></head><body><div id="installBar"><img src="icon-192.png?v=32" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
+</style></head><body><div id="installBar"><img src="icon-192.png?v=33" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
 <div id="scene"></div><div id="hitLayer" aria-label="点人物互动"></div><div id="loading" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1626;color:#f6d488;font-size:18px;z-index:99">muse-ai办公楼加载中…</div>
 <div class="hud">
  <div class="kicker">MUSE &amp; CREW · AI 公司</div>
  <h1 id="title">muse-ai办公楼</h1>
- <div class="live"><span id="verBadge">v3.2</span> <b>● LIVE</b> <span id="clock"></span> · 共 14 位在线 · muse-ai办公楼 · 一二三层</div>
+ <div class="live"><span id="verBadge">v3.3</span> <b>● LIVE</b> <span id="clock"></span> · 共 14 位在线 · muse-ai办公楼 · 一二三层</div>
  <div id="tapHint">👆 点大楼/楼层直接进 · 点人物身上的名牌/身体就互动 · 🔊声音已开</div>
  <div class="stats">
   <span><i style="background:#6f9a72"></i>正在干 <b>8</b></span>
@@ -81,7 +81,7 @@ h1{font-weight:700;letter-spacing:.12em}
 <div class="pills" id="moreRow" style="display:none;margin-top:6px">
  <button class="pill" id="empBtn">👥 员工名单（兜底）</button>
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v3.2 更新记录</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v3.3 更新记录</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 <script>
@@ -127,7 +127,7 @@ const dailyHTML=`<h2 style="color:#fff;margin:0 0 10px">📰 每日汇报 · 202
 <p><b style="color:#f3c96b">抖音（四喜丸子）</b><br>《为什么大家都想去玩壹原始？》播放 1.8 万、点赞 123、评论 105、收藏 32、分享 67。<br>《抢件装备就叫跑单？》播放 331、点赞 3、评论 18。<br>评论自动回复每小时一轮，最新一轮代回 1 条，未回复 0。</p>
 <p><b style="color:#f3c96b">多平台同步</b><br>微信视频号 3 条已发布公开。B站前两条已投稿，第三条《重点更新》已上传待确认提交。今日头条被“账号信息未完善/认证频繁”拦住，未发布。</p>
 <p><b style="color:#f3c96b">壹原始系列</b><br>第二部《世外桃源重点更新》已发抖音，播放 71、点赞 2。29 号 15:00 公测，1 月 8 日 18:00 正式开区。每天最少 2 部、防限流，封面带“壹原始”。</p>
-<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v3.2：重要一排+更多（名单兜底在更多里）；单击进楼层；点一下人物互动、人物有情绪自己聊天、豪华办公楼内部升级、走动去休息区、跨层走楼梯；三层秘书互动；回复朗读出声。</p>
+<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v3.3：重要一排+更多（名单兜底在更多里）；单击进楼层；点一下人物互动、人物有情绪自己聊天、豪华办公楼内部升级、走动去休息区、跨层走楼梯；三层秘书互动；回复朗读出声。</p>
 <p><b style="color:#f3c96b">等老大拍板</b><br>壹原始第二部备稿是否开工；带货号小猪佩琪实名与保证金；Gmail 授权；开源项目确认编号；头条账号完善。</p>`;
 const ip=document.getElementById('infoPanel'),ib=document.getElementById('infoBody');
 document.getElementById('charterBtn').onclick=()=>{ib.innerHTML=charterHTML;ip.style.display='block'};
@@ -139,9 +139,10 @@ document.getElementById('infoClose').onclick=()=>ip.style.display='none';
 <script type="module">
 import * as THREE from 'three';
 const wrap=document.getElementById('scene');
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const _coarse=matchMedia('(pointer:coarse)').matches;
+const renderer=new THREE.WebGLRenderer({antialias:!_coarse,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,_coarse?1.35:1.75));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;renderer.outputColorSpace=THREE.SRGBColorSpace;
 wrap.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x07090c);
@@ -152,7 +153,7 @@ camera.position.copy(camPos);
 
 scene.add(new THREE.HemisphereLight(0xd8cfc0,0x1a1712,.75));
 const key=new THREE.DirectionalLight(0xffe8c4,1.35);key.position.set(6,14,8);key.castShadow=true;
-key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-12;key.shadow.camera.right=12;key.shadow.camera.top=14;key.shadow.camera.bottom=-4;
+key.shadow.mapSize.set(_coarse?1024:1536,_coarse?1024:1536);key.shadow.camera.left=-12;key.shadow.camera.right=12;key.shadow.camera.top=14;key.shadow.camera.bottom=-4;
 scene.add(key);
 const warm=new THREE.PointLight(0xffc98a,42,30);warm.position.set(0,6,4);scene.add(warm);
 const cool=new THREE.PointLight(0x6b8cae,26,26);cool.position.set(-8,9,-2);scene.add(cool);
@@ -867,6 +868,12 @@ function openPerson(person,src){
  if(window.unlockVoice)unlockVoice('点人物');
  showCard(person.info);toast('💬 '+person.info.name+' · '+(person.mood||'在岗'));
 }
+window.__activePtrs=0;window.__pinchGuard=0;
+addEventListener('pointerdown',e=>{window.__activePtrs++;if(window.__activePtrs>1)window.__pinchGuard=Date.now()+650},true);
+const _ptrDone=()=>{const was=window.__activePtrs;window.__activePtrs=Math.max(0,window.__activePtrs-1);if(was>1&&window.__activePtrs<2)window.__pinchGuard=Math.max(window.__pinchGuard,Date.now()+450)};
+addEventListener('pointerup',_ptrDone,true);addEventListener('pointercancel',_ptrDone,true);
+addEventListener('touchstart',e=>{if(e.touches.length>1)window.__pinchGuard=Date.now()+650},{passive:true,capture:true});
+addEventListener('touchend',e=>{if(e.touches.length===1)window.__pinchGuard=Math.max(window.__pinchGuard,Date.now()+450)},{passive:true,capture:true});
 const hitLayer=document.getElementById('hitLayer');
 const hitBtns=people.map(person=>{
  const b=document.createElement('button');
@@ -874,11 +881,15 @@ const hitBtns=people.map(person=>{
  b.setAttribute('aria-label','跟'+person.info.name+'互动');b.title=person.info.name;
  b.innerHTML='<span class="hit-name">'+person.info.name+'</span>';
  b.style.display='none';
- let lastOpen=0;
- const open=src=>{const now=Date.now();if(now-lastOpen<700)return;lastOpen=now;openPerson(person,src)};
- b.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();open('touchstart')},{passive:false});
- b.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.pointerType==='mouse')open('pointerdown')});
- b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();open('click')});
+ let lastOpen=0,tapStart=null;
+ const open=src=>{const now=Date.now();if(now-lastOpen<700)return;if(window.__pinchGuard&&now<window.__pinchGuard)return;lastOpen=now;openPerson(person,src)};
+ // 防误触：按下不打开，单指轻点抬起才开；双指/滑动/长按都不开
+ b.addEventListener('pointerdown',e=>{e.stopPropagation();tapStart={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),multi:(window.__activePtrs||0)>0};if(e.pointerType==='mouse'&&e.button===0)tapStart.mouse=true});
+ b.addEventListener('pointermove',e=>{if(tapStart&&e.pointerId===tapStart.id&&Math.hypot(e.clientX-tapStart.x,e.clientY-tapStart.y)>14)tapStart.moved=true});
+ b.addEventListener('pointerup',e=>{e.stopPropagation();const st=tapStart;tapStart=null;if(!st||e.pointerId!==st.id||st.moved||st.multi)return;if(Date.now()-st.t>600)return;if(Math.hypot(e.clientX-st.x,e.clientY-st.y)>14)return;open('tap')});
+ b.addEventListener('pointercancel',()=>tapStart=null);
+ b.addEventListener('touchstart',e=>{if(e.touches.length>1){tapStart=null;window.__pinchGuard=Date.now()+650}},{passive:true});
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
  b.addEventListener('contextmenu',e=>e.preventDefault());
  hitLayer.appendChild(b);
  return {person,b};
@@ -893,20 +904,25 @@ function panelOpen(){
  const ep=document.getElementById('empPanel');if(ep&&ep.style.display==='block')return true;
  return false;
 }
+let _hitTick=0;
 function updateHitLayer(){
+ if(++_hitTick%2)return; // 节流：隔帧更新，减重绘
  const blocked=(typeof view!=='undefined'&&view==='pano'&&!patrolOn)||panelOpen();
  hitBtns.forEach(({person,b})=>{
-  if(blocked){b.style.display='none';return}
+  const hide=()=>{if(b.style.display!=='none')b.style.display='none'};
+  if(blocked){hide();return}
   (person.r||person.g).getWorldPosition(_hitW);
   const curFloor=_hitW.y<2.2?'1':_hitW.y<5.3?'2':'3';
-  if(!patrolOn&&typeof view!=='undefined'&&curFloor!==view){b.style.display='none';return}
+  if(!patrolOn&&typeof view!=='undefined'&&curFloor!==view){hide();return}
   _hitV.copy(_hitW);_hitV.y+=1.02;_hitV.project(camera);
-  if(_hitV.z>1||_hitV.z<-1){b.style.display='none';return}
-  const x=(_hitV.x*.5+.5)*innerWidth,y=(-_hitV.y*.5+.5)*innerHeight;
-  if(x<-50||x>innerWidth+50||y<-60||y>innerHeight+60){b.style.display='none';return}
-  b.style.display='block';
-  b.style.left=x+'px';b.style.top=y+'px';
-  b.style.zIndex=String(100+Math.round((1-_hitV.z)*100));
+  if(_hitV.z>1||_hitV.z<-1){hide();return}
+  const x=Math.round((_hitV.x*.5+.5)*innerWidth),y=Math.round((-_hitV.y*.5+.5)*innerHeight);
+  if(x<-50||x>innerWidth+50||y<-60||y>innerHeight+60){hide();return}
+  if(b.style.display!=='block')b.style.display='block';
+  if(b._lx===undefined||Math.abs(x-b._lx)>1){b.style.left=x+'px';b._lx=x}
+  if(b._ly===undefined||Math.abs(y-b._ly)>1){b.style.top=y+'px';b._ly=y}
+  const zi=String(100+Math.round((1-_hitV.z)*20));
+  if(b.style.zIndex!==zi)b.style.zIndex=zi;
  });
 }
 window.__wbHits=()=>hitBtns.map(({person,b})=>{const r=b.getBoundingClientRect();return{name:person.info.name,display:b.style.display,x:r.x,y:r.y,w:r.width,h:r.height,cx:r.x+r.width/2,cy:r.y+r.height/2}});
@@ -957,7 +973,7 @@ renderer.domElement.addEventListener('touchend',e=>{if(e.touches.length===0)e.pr
 document.addEventListener('gesturestart',e=>e.preventDefault());
 renderer.domElement.addEventListener('pointerdown',e=>{_pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(_pts.size===2){pinchAt=Date.now();lastBldTap={t:0,x:0,y:0};const a=[..._pts.values()];_pinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);drag=null;}});
 renderer.domElement.addEventListener('pointermove',e=>{if(!_pts.has(e.pointerId))return;_pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(_pts.size===2&&_pinchD>0){const a=[..._pts.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);dist=Math.min(36,Math.max(10,dist*_pinchD/d));_pinchD=d;}});
-const _up=e=>{_pts.delete(e.pointerId);if(_pts.size<2)_pinchD=0;};
+const _up=e=>{const was=_pts.size;_pts.delete(e.pointerId);if(_pts.size<2){_pinchD=0;if(was>=2){pinchAt=Date.now();window.__pinchGuard=Date.now()+450}}};
 renderer.domElement.addEventListener('pointerup',_up);renderer.domElement.addEventListener('pointercancel',_up);
 
 /* 待拍板 */
@@ -1120,7 +1136,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
 <div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse· GPT · 豆包 · DeepSeek</div>
 
-<div id="meetStatus" style="font-size:12px;color:#93b89a;margin-bottom:6px">v3.2 通道检查中…</div><div id="voiceStatus" style="font-size:12px;color:#f6d488;margin-bottom:6px">🔊 声音已开：点发送后回复会朗读出来，没声点顶部「声音开」试听</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
+<div id="meetStatus" style="font-size:12px;color:#93b89a;margin-bottom:6px">v3.3 通道检查中…</div><div id="voiceStatus" style="font-size:12px;color:#f6d488;margin-bottom:6px">🔊 声音已开：点发送后回复会朗读出来，没声点顶部「声音开」试听</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
 <div id="meetMsgs" style="height:26vh;min-height:110px;overflow:auto;display:flex;flex-direction:column;gap:8px;border:1px solid #2b333c;border-radius:14px;padding:10px;margin-bottom:10px;background:#0d1117"></div>
 <div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
 <div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
@@ -1138,7 +1154,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。Muse、GPT、豆包、DeepSeek四人都在，老大发话。'},{r:'them',t:'Muse：老大发话，我派活，大家一起答。'}];
  function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse(总经理)?：/,'').replace(/^Muse[： ]/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map((m,i)=>'<div class="msg '+m.r+'"><span style="opacity:.55;font-size:10px">#'+(i+1)+'楼 </span>'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;const qc=document.getElementById('quoteCard');if(qc){const q=[...hist].reverse().find(m=>m.r==='them'&&!m.t.includes('正在想'));if(q)qc.textContent='💬 金句卡：'+q.t.slice(0,70)}try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}}
- const openMeet=()=>{if(window.unlockVoice)unlockVoice('会议室');mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v3.2 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
+ const openMeet=()=>{if(window.unlockVoice)unlockVoice('会议室');mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v3.3 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
  document.getElementById('meetClose').onclick=()=>mp.style.display='none';document.addEventListener('visibilitychange',()=>{if(document.hidden)render()});window.addEventListener('beforeunload',()=>{try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}});
  function send(){
   if(window.unlockVoice)unlockVoice('发送');
@@ -1226,8 +1242,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 
 <script>
-const APP_VERSION='3.2';
+const APP_VERSION='3.3';
 const CHANGELOG=[
+ ['3.3','2026-12-28','流畅+防误触：手机降像素比/阴影、人物按钮节流更新减少重绘；双指缩放拉伸时人物按钮不触发、单指轻点才开对话框、滑动距离大不触发、缩放结束短暂防误触'],
  ['3.2','2026-12-28','审美升级：深色高级+暖光+金色点缀统一配色，去掉幼稚高饱和（粉/亮绿/亮蓝降为雾面色），光影柔和、地面暖光光晕金线镶嵌、人物比例收敛、界面毛玻璃细边框；持续自更新原则：每轮按真人使用检查看得清点得准不卡不吵声音舒服走动自然审美高级'],
  ['3.1','2026-12-28','语音修：删除重说旧字不再回填（每次识别先清空、手动编辑/删除立刻停识别、发送后停识别并丢弃迟到结果、加✕清空按钮）；识别优化：中文、说完自动停、实时出字、多候选选最准、麦克风权限/没听清有提示，靠近手机环境安静识别更准'],
  ['3.0','2026-12-28','点人物彻底修：不再靠3D点击猜测，每个人物身上盖HTML透明大按钮（80×108px、名牌可点），每帧跟随人物头部/身体，手指点到按钮直接开NPC对话框；页面顶部显示版本号v3.2，自动查新版刷新防缓存'],
