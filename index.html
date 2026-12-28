@@ -59,7 +59,7 @@ button{font-family:inherit;cursor:pointer}
  <button class="pill viewbtn ghost" data-view="2">二层</button>
  <button class="pill viewbtn ghost" data-view="3">三层</button>
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill" id="meetBtn">🏢 会议室群聊</button><button class="pill ghost" id="verBtn">v1.8 更新记录</button><button class="pill" id="ttsBtn">🔊 朗读开</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill" id="meetBtn">🏢 会议室群聊</button><button class="pill ghost" id="verBtn">v1.9 更新记录</button><button class="pill" id="ttsBtn">🔊 朗读开</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 </div>
@@ -84,10 +84,10 @@ const charterHTML=`<h2 style="color:#fff;margin:0 0 10px">📜 工作章程</h2>
 <p><b style="color:#f3c96b">五、评论与对外</b><br>抖音评论有留言自动回复，末尾署名“——Muse代回”；不对骂、不编造、不承诺收益。老大信息对外只给最少必需，密钥证件号不进聊天和文件。</p>
 <p><b style="color:#f3c96b">六、汇报</b><br>每天汇报：做了什么、数据多少、卡在哪、等老大拍板什么。错了就认、认了就改，同样的错没有第二次。</p>`;
 const dailyHTML=`<h2 style="color:#fff;margin:0 0 10px">📰 每日汇报 · 2026-12-28</h2>
-<p><b style="color:#f3c96b">抖音（四喜丸子）</b><br>《为什么大家都想去玩壹原始？》播放 1.4 万、点赞 96、评论 83、收藏 26、分享 53。<br>《抢件装备就叫跑单？》播放 259、点赞 3、评论 12。<br>评论自动回复每小时一轮，最新一轮代回 5 条，未回复 0。</p>
+<p><b style="color:#f3c96b">抖音（四喜丸子）</b><br>《为什么大家都想去玩壹原始？》播放 1.7 万、点赞 118、评论 103、收藏 32、分享 67。<br>《抢件装备就叫跑单？》播放 317、点赞 3、评论 18。<br>评论自动回复每小时一轮，最新一轮代回 1 条，未回复 0。</p>
 <p><b style="color:#f3c96b">多平台同步</b><br>微信视频号 3 条已发布公开。B站前两条已投稿，第三条《重点更新》已上传待确认提交。今日头条被“账号信息未完善/认证频繁”拦住，未发布。</p>
-<p><b style="color:#f3c96b">壹原始系列</b><br>第二部《世外桃源重点更新》老大已批准发抖音，正在发布。29 号 15:00 公测，1 月 8 日 18:00 正式开区。每天最少 2 部、防限流，封面带“壹原始”。</p>
-<p><b style="color:#f3c96b">工作台</b><br>3D muse-ai办公楼已部署：蓝天白云楼外大楼、进室内、一二三层、Q 版员工、双指缩放、派活看板、人物对话、PWA 放手机桌面。</p>
+<p><b style="color:#f3c96b">壹原始系列</b><br>第二部《世外桃源重点更新》已发抖音，播放 57、点赞 2。29 号 15:00 公测，1 月 8 日 18:00 正式开区。每天最少 2 部、防限流，封面带“壹原始”。</p>
+<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v1.9：金句卡、回复速度榜、楼层号，会议提速，发送后输入框立刻清空。</p>
 <p><b style="color:#f3c96b">等老大拍板</b><br>壹原始第二部备稿是否开工；带货号小猪佩琪实名与保证金；Gmail 授权；开源项目确认编号；头条账号完善。</p>`;
 const ip=document.getElementById('infoPanel'),ib=document.getElementById('infoBody');
 document.getElementById('charterBtn').onclick=()=>{ib.innerHTML=charterHTML;ip.style.display='block'};
@@ -172,7 +172,7 @@ function screenTexture(){
  x.fillStyle='#37e08b';x.font='700 30px sans-serif';x.fillText('● LIVE',40,58);
  x.fillStyle='#8fb2c9';x.font='600 26px sans-serif';x.textAlign='center';
  x.fillText('MUSE AI 公司 · 实时大屏',700,58);x.textAlign='left';
- const nums=[['13,000','壹原始播放'],['92','点赞'],['79','评论'],['6','待拍板']];
+ const nums=[['17,000','壹原始播放'],['118','点赞'],['103','评论'],['6','待拍板']];
  nums.forEach(([n,l],i)=>{const px=90+i*340;
   x.fillStyle='#ffffff';x.font='800 108px sans-serif';x.fillText(n,px,215);
   x.fillStyle='#7e93a6';x.font='600 30px sans-serif';x.fillText(l,px+4,262);});
@@ -190,7 +190,7 @@ const bigScreen=new THREE.Mesh(new THREE.PlaneGeometry(8.6,3.44),
 bigScreen.position.set(0,1.72,-D/2+.14);bigScreen.scale.set(1,.82,1);scene.add(bigScreen);
 box(8.85,2.95,.1,M.metal,0,1.72,-D/2+.06);
 bigScreen.userData={name:'数据大屏',badge:'正在干',cls:'b-work',meta:'挑高大堂 · 正对入口 · 屏前留空，无人遮挡',
- desc:'四个大数字：壹原始播放 13,000、点赞 92、评论 79、待拍板 6。巡视时镜头会正对大屏停 3 秒。',
+ desc:'四个大数字：壹原始播放 17,000、点赞 118、评论 103、待拍板 6。巡视时镜头会正对大屏停 3 秒。',
  quote:'数字来自抖音后台最近一轮检查，不编数。'};
 
 /* ---------- 机器人小人 + 工位 ---------- */
@@ -263,7 +263,7 @@ workstation(-3.4,0,1.1,0x37c978,I('GPT','正在干','b-work','文案选题 · 80
 workstation(-1.2,0,1.1,0x5ec8e6,I('豆包','未接入','b-off','配音创意 · 暂无接口','还没接上，先占工位。接通之前不派活、不假装在干。','“等接口。”'));
 workstation(1.0,0,1.1,0x9b7bff,I('DeepSeek','未接入','b-off','查资料 · 暂无接口','还没接上，先占工位。查资料目前由 Muse 自己核。','“等接口。”'));
 const animals=[
- ['小狸 · 自媒体',0xff9f68,'盯抖音数据和评论，壹原始播放破 1.3 万。'],
+ ['小狸 · 自媒体',0xff9f68,'盯抖音数据和评论，壹原始播放破 1.7 万。'],
  ['团团 · 健康',0x7bd88a,'作息提醒，老大中午睡觉时 Muse 去学习。'],
  ['夜班 · 工作',0x6ea8ff,'夜里跑定时检查，评论自动回复每小时一轮。'],
  ['阿金 · 投资',0xf3c96b,'只记账不荐股，财务信息不乱存。'],
@@ -411,7 +411,7 @@ function tree(x,z,s=1){
   m.position.set(x+dx*s,dy*s,z+dz*s);m.castShadow=true;m.receiveShadow=true;ext.add(m);});
  for(let i=0;i<7;i++){const f=sph(.045*s,new THREE.MeshBasicMaterial({color:[0xffd166,0xff8fab,0xffffff][i%3]}),x+(Math.random()-.5)*1.3*s,(1.6+Math.random()*.8)*s,z+(Math.random()-.5)*1.1*s,ext);f.castShadow=false;}
 }
-for(let x=-27;x<=27;x+=4.5){if(Math.abs(x)>4)tree(x,11.9,1+Math.random()*.35);}
+for(let x=-27;x<=27;x+=3.6){if(Math.abs(x)>4)tree(x,11.9,1+Math.random()*.35);}
 for(let x=-27;x<=27;x+=5.4)tree(x,18.6,.95+Math.random()*.3);
 [[-10,7],[-16,7],[-10,2],[10,7],[16,7],[10,2],[-9,-3],[9,-3],[-16,-4],[16,-4]].forEach(([x,z])=>tree(x,z,1.15));
 for(let x=-8;x<=8;x+=2){if(Math.abs(x)>3.4){sph(.42,leafM[1],x,.32,D/2+3.4,ext);}}
@@ -426,7 +426,7 @@ const cloudM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacit
 function cloud(x,y,z,s){const g=new THREE.Group();g.position.set(x,y,z);ext.add(g);
  [[0,0,0,1.6],[1.5,-.2,.3,1.1],[-1.5,-.2,.2,1.15],[.7,.45,-.3,1.0],[-.7,.4,.4,.9]].forEach(([a,b,c,r])=>{
   const m=new THREE.Mesh(new THREE.SphereGeometry(r*s,20,14),cloudM);m.position.set(a*s,b*s,c*s);m.scale.y=.55;g.add(m);});return g;}
-const clouds=[cloud(-18,22,-18,1.4),cloud(14,25,-22,1.7),cloud(-6,27,-28,1.2),cloud(24,21,-6,1.1),cloud(-26,24,4,1.3),cloud(6,23,14,1.0)];
+const clouds=[cloud(-18,22,-18,1.4),cloud(14,25,-22,1.7),cloud(-6,27,-28,1.2),cloud(24,21,-6,1.1),cloud(-26,24,4,1.3),cloud(6,23,14,1.0),cloud(-14,20,16,0.9),cloud(20,26,10,1.2)];
 const sun=sph(2.2,new THREE.MeshBasicMaterial({color:0xfff3a0}),26,28,-30,ext);
 
 /* 顶级绿化：实例草叶随风 + 花坛 + 修剪绿篱 */
@@ -490,7 +490,7 @@ async function sendChat(){
    const done=(r,t)=>{const h=hist();h[h.length-1]={r,t};saveHist(h);renderChat()};
    fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in',{method:'PUT',body:JSON.stringify({id:cid,text})})
    .then(()=>{let tries=0;const iv=setInterval(async()=>{if(++tries>600){clearInterval(iv);done('sys','GPT 回复超时，再发一次。');return}
-     try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/out-GPT?t='+Date.now());const m=await r.json();if(m.id===cid){clearInterval(iv);done('them',m.text)}}catch(e){}},700)})
+     try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/out-GPT?t='+Date.now());const m=await r.json();if(m.id===cid){clearInterval(iv);done('them',m.text)}}catch(e){}},500)})
    .catch(()=>done('sys','发送失败，检查网络再试。'));
    return;
  }
@@ -575,7 +575,7 @@ document.querySelectorAll('.viewbtn').forEach(b=>b.onclick=()=>{patrolOn=false;p
 const tasks=[
  ['GPT','真接入 · 8000API','壹原始下一条文案+分镜','进行中','b-work','Muse 派活 → GPT 写 → Muse 审核渲染'],
  ['Muse 总经理','真接入 · 总控','拆需求、审核、发布与汇报','进行中','b-work','老大拍板后才发布'],
- ['小狸 · 自媒体','内部 Agent','盯壹原始数据与评论','进行中','b-work','播放 13,000 · 评论每小时自动回复'],
+ ['小狸 · 自媒体','内部 Agent','盯壹原始数据与评论','进行中','b-work','播放 17,000 · 评论每小时自动回复'],
  ['阿鹦 · 社交','内部 Agent','微信桥值守、同步结果','进行中','b-work','漏消息请老大重发原话'],
  ['橘座 · 购物','内部 Agent','德佑湿巾挂车准备','卡住','b-block','等小猪佩琪实名拍板'],
  ['信使 · 邮箱','内部 Agent','Gmail 每日读邮件','等拍板','b-wait','等老大授权'],
@@ -674,7 +674,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
 <div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse（总经理）· GPT · 豆包 · DeepSeek</div>
 
-<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v1.8 通道检查中…</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
+<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v1.9 通道检查中…</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
 <div id="meetMsgs" style="height:26vh;min-height:110px;overflow:auto;display:flex;flex-direction:column;gap:8px;border:1px solid #2b333c;border-radius:14px;padding:10px;margin-bottom:10px;background:#0d1117"></div>
 <div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
 <div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
@@ -692,7 +692,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。Muse、GPT、豆包、DeepSeek四人都在，老大发话。'},{r:'them',t:'Muse总经理：老大发话，我派活，大家一起答。'}];
  function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse(总经理)?：/,'').replace(/^Muse[： ]/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map((m,i)=>'<div class="msg '+m.r+'"><span style="opacity:.55;font-size:10px">#'+(i+1)+'楼 </span>'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;const qc=document.getElementById('quoteCard');if(qc){const q=[...hist].reverse().find(m=>m.r==='them'&&!m.t.includes('正在想'));if(q)qc.textContent='💬 金句卡：'+q.t.slice(0,70)}try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}}
- document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v1.8 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};
+ document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v1.9 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};
  document.getElementById('meetClose').onclick=()=>mp.style.display='none';document.addEventListener('visibilitychange',()=>{if(document.hidden)render()});window.addEventListener('beforeunload',()=>{try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}});
  function send(){
   const text=mi.value.trim();mi.value='';mi.dispatchEvent(new Event('wb-sent'));if(!text)return;
@@ -711,7 +711,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
    if(++tries>600){clearInterval(iv);ALL.forEach(w=>{if(!got.has(w))done(w,'这次没回上来，再发一次。')});return}
    showSt();
    await Promise.all(ALL.filter(w=>!got.has(w)).map(async w=>{try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/out-'+encodeURIComponent(w)+'?t='+Date.now(),{cache:'no-store'});const m=await r.json();if(m.id===cid)done(w,m.text)}catch(e){}}));
-  },700);
+  },500);
  }
  document.getElementById('meetSend').onclick=send;
  mi.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
@@ -745,8 +745,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 
 <script>
-const APP_VERSION='1.8';
+const APP_VERSION='1.9';
 const CHANGELOG=[
+ ['1.9','2026-12-28','持续更新：会议回复拉取提速、状态行秒数实时；金句卡/速度榜/楼层号打磨；全景绿植加密、白云加朵；每日汇报与大屏更新真实数据（壹原始1.7万播放）；总经理 Muse；桌面图标换新（办公楼+蓝天白云+MUSE牌）'],
  ['1.8','2026-12-28','持续优化：版本号跟随更新记录；会议室加金句卡、回复速度榜、楼层号接梗，记录保留120条不丢；麦克风按钮恢复文字、朗读预热；全景绿植花坛加密'],
  ['1.7','2026-12-28','会议室提速：回复并行拉取、谁回了状态行实时显示、等待时间延长；发送后输入框立刻清空'],
  ['1.6','2026-12-28','修复手机旧版缓存没反应：双通道发送、自动查新版刷新、发送状态可见'],
