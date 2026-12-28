@@ -59,7 +59,7 @@ button{font-family:inherit;cursor:pointer}
  <button class="pill viewbtn ghost" data-view="2">二层</button>
  <button class="pill viewbtn ghost" data-view="3">三层</button>
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill" id="meetBtn">🏢 会议室群聊</button><button class="pill ghost" id="verBtn">v1.6 更新记录</button><button class="pill" id="ttsBtn">🔊 朗读开</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill" id="meetBtn">🏢 会议室群聊</button><button class="pill ghost" id="verBtn">v1.8 更新记录</button><button class="pill" id="ttsBtn">🔊 朗读开</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 </div>
@@ -453,7 +453,7 @@ const flowerGeo=new THREE.SphereGeometry(.07,10,8);
   dummy.scale.setScalar(.8+Math.random()*.9);dummy.updateMatrix();flowers.setMatrixAt(i,dummy.matrix);}
  ext.add(flowers);});
 for(let x=-8.5;x<=8.5;x+=1.15){if(Math.abs(x)>3.6){const h=sph(.48,leafFlat[1],x,.28,8.1,ext);h.scale.set(1.25,.78,.9);}}
-[[-11,10.5],[11,10.5],[-11,-7.5],[11,-7.5]].forEach(([x,z])=>tree(x,z,1.45));
+[[-11,10.5],[11,10.5],[-11,-7.5],[11,-7.5]].forEach(([x,z])=>tree(x,z,1.45));for(let x=-24;x<=24;x+=6){if(Math.abs(x)>5)tree(x,8.6,.8+Math.random()*.3)}
 // 点大楼进入的隐形热区
 const buildingHit=box(W+.6,10.2,D+1,new THREE.MeshBasicMaterial({visible:false}),0,4.8,.4,scene,false);
 buildingHit.userData.enterBuilding=true;clickables.push(buildingHit);
@@ -672,9 +672,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 <div id="meetPanel" style="position:fixed;inset:auto 0 0 0;height:82vh;z-index:10;background:rgba(11,13,16,.98);border-top:1px solid #8a6a2f;border-radius:20px 20px 0 0;padding:16px 16px 26px;display:none;flex-direction:column">
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
-<div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse总经理 · Muse·GPT·豆包·DeepSeek 四人会议</div>
+<div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse（总经理）· GPT · 豆包 · DeepSeek</div>
 
-<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v1.6 通道检查中…</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
+<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v1.8 通道检查中…</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
 <div id="meetMsgs" style="height:26vh;min-height:110px;overflow:auto;display:flex;flex-direction:column;gap:8px;border:1px solid #2b333c;border-radius:14px;padding:10px;margin-bottom:10px;background:#0d1117"></div>
 <div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
 <div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
@@ -691,9 +691,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  const mp=document.getElementById('meetPanel'),mm=document.getElementById('meetMsgs'),mi=document.getElementById('meetInput');
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。Muse、GPT、豆包、DeepSeek四人都在，老大发话。'},{r:'them',t:'Muse总经理：老大发话，我派活，大家一起答。'}];
- function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse(总经理)?：/,'').replace(/^Muse[： ]/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map(m=>'<div class="msg '+m.r+'">'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-60)))}catch(e){}}
- document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v1.7 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};
- document.getElementById('meetClose').onclick=()=>mp.style.display='none';
+ function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse(总经理)?：/,'').replace(/^Muse[： ]/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map((m,i)=>'<div class="msg '+m.r+'"><span style="opacity:.55;font-size:10px">#'+(i+1)+'楼 </span>'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;const qc=document.getElementById('quoteCard');if(qc){const q=[...hist].reverse().find(m=>m.r==='them'&&!m.t.includes('正在想'));if(q)qc.textContent='💬 金句卡：'+q.t.slice(0,70)}try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}}
+ document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v1.8 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};
+ document.getElementById('meetClose').onclick=()=>mp.style.display='none';document.addEventListener('visibilitychange',()=>{if(document.hidden)render()});window.addEventListener('beforeunload',()=>{try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}});
  function send(){
   const text=mi.value.trim();mi.value='';mi.dispatchEvent(new Event('wb-sent'));if(!text)return;
   hist.push({r:'me',t:'老大：'+text});
@@ -701,7 +701,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
   const cid=Date.now()+'-'+Math.random().toString(36).slice(2,8);const got=new Set();const ALL=['Muse','GPT','豆包','DeepSeek'];
   const st=document.getElementById('meetStatus');const t0=Date.now();
   const showSt=()=>{if(!st)return;const doneL=ALL.filter(w=>got.has(w)),waitL=ALL.filter(w=>!got.has(w));const sec=Math.round((Date.now()-t0)/1000);st.textContent=waitL.length?('已回：'+(doneL.join('、')||'暂无')+'｜等：'+waitL.join('、')+'（'+sec+'秒）'):('四人都回了（'+sec+'秒）')};
-  const done=(who,t)=>{if(got.has(who))return;got.add(who);t=String(t).replace(new RegExp('^'+who+'(总经理)?[： ]'),'');hist[slots[who]]={r:'them',t:who+'：'+t};render();showSt();if(window.speakAs)speakAs(who,t)};
+  const rank=[];const done=(who,t)=>{if(got.has(who))return;got.add(who);rank.push(who+' '+Math.round((Date.now()-t0)/1000)+'秒');const rl=document.getElementById('rankLine');if(rl)rl.textContent='🏆 回复速度榜：'+rank.map((x,i)=>(i+1)+'.'+x).join(' · ');t=String(t).replace(new RegExp('^'+who+'(总经理)?[： ]'),'');hist[slots[who]]={r:'them',t:who+'：'+t};render();showSt();if(window.speakAs)speakAs(who,t)};
   if(st)st.textContent='发送中…';
   fetch('https://webhook.site/22c9163e-27ad-40b7-8e9e-945f0da693c2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})}).catch(()=>{});
   const put=async n=>{try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in',{method:'PUT',body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})});if(!r.ok)throw 0;showSt();return true}catch(e){if(n<3)return put(n+1);if(st)st.textContent='主通道不通，已走备用通道，等回复…';return true}};
@@ -726,7 +726,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
   if(!b||!inp)return;
   const hint=inp.placeholder;let rec=null,listening=false,suppress=false;
   inp.addEventListener('wb-sent',()=>{suppress=true;inp.value='';if(rec){try{rec.stop()}catch(e){}}setTimeout(()=>{suppress=false;if(!listening)inp.value=''},900)});
-  function stopUI(msg){listening=false;rec=null;b.textContent='🎤';b.style.background='#1c242c';inp.placeholder=msg||hint}
+  const idleLabel=b.textContent;function stopUI(msg){listening=false;rec=null;b.textContent=idleLabel;b.style.background=btnId==='meetMic'?'linear-gradient(180deg,#ff8a5c,#e85d2a)':'#1c242c';inp.placeholder=msg||hint}
   b.onclick=()=>{
    if(listening&&rec){try{rec.stop()}catch(e){}return}
    if(!SR){inp.placeholder='点输入框，用手机键盘的🎤说话转文字';inp.focus();return}
@@ -745,8 +745,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 
 <script>
-const APP_VERSION='1.7';
+const APP_VERSION='1.8';
 const CHANGELOG=[
+ ['1.8','2026-12-28','持续优化：版本号跟随更新记录；会议室加金句卡、回复速度榜、楼层号接梗，记录保留120条不丢；麦克风按钮恢复文字、朗读预热；全景绿植花坛加密'],
  ['1.7','2026-12-28','会议室提速：回复并行拉取、谁回了状态行实时显示、等待时间延长；发送后输入框立刻清空'],
  ['1.6','2026-12-28','修复手机旧版缓存没反应：双通道发送、自动查新版刷新、发送状态可见'],
  ['1.5','2026-12-28','修复会议室一直正在想：换直连通道，回复秒到'],
@@ -782,7 +783,7 @@ if('serviceWorker' in navigator){
 </script>
 
 <script>
-window.__ttsOn=true;
+window.__ttsOn=true;if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
 const VOICES={Muse:{pitch:.8,rate:1},GPT:{pitch:1.15,rate:1.02},'豆包':{pitch:1.4,rate:1.05},DeepSeek:{pitch:.6,rate:.95}};
 window.speakAs=function(who,text){
  if(!window.__ttsOn||!window.speechSynthesis)return;
