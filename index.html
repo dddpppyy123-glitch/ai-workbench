@@ -481,7 +481,7 @@ function saveHist(h){localStorage.setItem('chat-'+curInfo.name,JSON.stringify(h.
 function renderChat(){if(!curInfo)return;const h=hist();chatMsgs.innerHTML=h.length?h.map(m=>'<div class="msg '+m.r+'">'+m.t.replace(/</g,'&lt;')+'</div>').join(''):'<div class="msg sys">直接对话，在下面输入发送</div>';chatMsgs.scrollTop=chatMsgs.scrollHeight}
 function pushMsg(r,t){const h=hist();h.push({r,t});saveHist(h);renderChat()}
 async function sendChat(){
- const text=chatInput.value.trim();if(!text||!curInfo)return;chatInput.value='';pushMsg('me',text);
+ const text=chatInput.value.trim();chatInput.value='';chatInput.dispatchEvent(new Event('wb-sent'));if(!text||!curInfo)return;pushMsg('me',text);
  const name=curInfo.name;
  if(name.includes('豆包')||name.includes('DeepSeek')){pushMsg('sys',name+' 还没接入，消息没发出去，不假装回复。接通后这里就能真聊。');return}
  if(name==='GPT'){
@@ -489,8 +489,8 @@ async function sendChat(){
    const cid=Date.now()+'-'+Math.random().toString(36).slice(2,8);
    const done=(r,t)=>{const h=hist();h[h.length-1]={r,t};saveHist(h);renderChat()};
    fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in',{method:'PUT',body:JSON.stringify({id:cid,text})})
-   .then(()=>{let tries=0;const iv=setInterval(async()=>{if(++tries>160){clearInterval(iv);done('sys','GPT 回复超时，再发一次。');return}
-     try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/out-GPT?t='+Date.now());const m=await r.json();if(m.id===cid){clearInterval(iv);done('them',m.text)}}catch(e){}},1500)})
+   .then(()=>{let tries=0;const iv=setInterval(async()=>{if(++tries>600){clearInterval(iv);done('sys','GPT 回复超时，再发一次。');return}
+     try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/out-GPT?t='+Date.now());const m=await r.json();if(m.id===cid){clearInterval(iv);done('them',m.text)}}catch(e){}},700)})
    .catch(()=>done('sys','发送失败，检查网络再试。'));
    return;
  }
@@ -691,22 +691,27 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  const mp=document.getElementById('meetPanel'),mm=document.getElementById('meetMsgs'),mi=document.getElementById('meetInput');
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。Muse、GPT、豆包、DeepSeek四人都在，老大发话。'},{r:'them',t:'Muse总经理：老大发话，我派活，大家一起答。'}];
- function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse总经理：/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map(m=>'<div class="msg '+m.r+'">'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-60)))}catch(e){}}
- document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v1.6 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};
+ function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse(总经理)?：/,'').replace(/^Muse[： ]/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map(m=>'<div class="msg '+m.r+'">'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-60)))}catch(e){}}
+ document.getElementById('meetBtn').onclick=()=>{mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v1.7 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};
  document.getElementById('meetClose').onclick=()=>mp.style.display='none';
  function send(){
-  const text=mi.value.trim();if(!text)return;mi.value='';
+  const text=mi.value.trim();mi.value='';mi.dispatchEvent(new Event('wb-sent'));if(!text)return;
   hist.push({r:'me',t:'老大：'+text});
   const slots={};['Muse','GPT','豆包','DeepSeek'].forEach(w=>{slots[w]=hist.length;hist.push({r:'them',t:w+' 正在想…'})});render();
-  const cid=Date.now()+'-'+Math.random().toString(36).slice(2,8);const got=new Set();
-  const done=(who,t)=>{if(got.has(who))return;got.add(who);hist[slots[who]]={r:'them',t:who+'：'+t};render();if(window.speakAs)speakAs(who,t)};
-  const st=document.getElementById('meetStatus');if(st)st.textContent='发送中…';
+  const cid=Date.now()+'-'+Math.random().toString(36).slice(2,8);const got=new Set();const ALL=['Muse','GPT','豆包','DeepSeek'];
+  const st=document.getElementById('meetStatus');const t0=Date.now();
+  const showSt=()=>{if(!st)return;const doneL=ALL.filter(w=>got.has(w)),waitL=ALL.filter(w=>!got.has(w));const sec=Math.round((Date.now()-t0)/1000);st.textContent=waitL.length?('已回：'+(doneL.join('、')||'暂无')+'｜等：'+waitL.join('、')+'（'+sec+'秒）'):('四人都回了（'+sec+'秒）')};
+  const done=(who,t)=>{if(got.has(who))return;got.add(who);t=String(t).replace(new RegExp('^'+who+'(总经理)?[： ]'),'');hist[slots[who]]={r:'them',t:who+'：'+t};render();showSt();if(window.speakAs)speakAs(who,t)};
+  if(st)st.textContent='发送中…';
   fetch('https://webhook.site/22c9163e-27ad-40b7-8e9e-945f0da693c2',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})}).catch(()=>{});
-  const put=async n=>{try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in',{method:'PUT',body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})});if(!r.ok)throw 0;const v=await (await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now())).json();if(v.id!==cid)throw 0;if(st)st.textContent='已发送，四人回复中…';return true}catch(e){if(n<3)return put(n+1);if(st)st.textContent='主通道不通，已走备用通道，等回复…';return true}};
-  put(0)
-  .then(()=>{let tries=0;const iv=setInterval(async()=>{if(++tries>160||got.size>=4){clearInterval(iv);['Muse','GPT','豆包','DeepSeek'].forEach(w=>{if(!got.has(w))done(w,'这次没回上来，再发一次。')});return}
-   for(const w of ['Muse','GPT','豆包','DeepSeek']){if(got.has(w))continue;try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/out-'+encodeURIComponent(w)+'?t='+Date.now());const m=await r.json();if(m.id===cid)done(w,m.text)}catch(e){}} },1500)})
-  .catch(()=>['Muse','GPT','豆包','DeepSeek'].forEach(w=>done(w,'发送失败，检查网络再试。')));
+  const put=async n=>{try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in',{method:'PUT',body:JSON.stringify({id:cid,text:'【会议室群聊】'+text})});if(!r.ok)throw 0;showSt();return true}catch(e){if(n<3)return put(n+1);if(st)st.textContent='主通道不通，已走备用通道，等回复…';return true}};
+  put(0);
+  let tries=0;const iv=setInterval(async()=>{
+   if(got.size>=4){clearInterval(iv);return}
+   if(++tries>600){clearInterval(iv);ALL.forEach(w=>{if(!got.has(w))done(w,'这次没回上来，再发一次。')});return}
+   showSt();
+   await Promise.all(ALL.filter(w=>!got.has(w)).map(async w=>{try{const r=await fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/out-'+encodeURIComponent(w)+'?t='+Date.now(),{cache:'no-store'});const m=await r.json();if(m.id===cid)done(w,m.text)}catch(e){}}));
+  },700);
  }
  document.getElementById('meetSend').onclick=send;
  mi.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
@@ -719,7 +724,8 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  function bind(btnId,inputId){
   const b=document.getElementById(btnId),inp=document.getElementById(inputId);
   if(!b||!inp)return;
-  const hint=inp.placeholder;let rec=null,listening=false;
+  const hint=inp.placeholder;let rec=null,listening=false,suppress=false;
+  inp.addEventListener('wb-sent',()=>{suppress=true;inp.value='';if(rec){try{rec.stop()}catch(e){}}setTimeout(()=>{suppress=false;if(!listening)inp.value=''},900)});
   function stopUI(msg){listening=false;rec=null;b.textContent='🎤';b.style.background='#1c242c';inp.placeholder=msg||hint}
   b.onclick=()=>{
    if(listening&&rec){try{rec.stop()}catch(e){}return}
@@ -727,10 +733,10 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
    const base=inp.value?inp.value.replace(/\s+$/,'')+' ':'';
    let finalText='';
    const r=new SR();rec=r;r.lang='zh-CN';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
-   r.onstart=()=>{listening=true;b.textContent='⏹';b.style.background='#7a1f1f';inp.placeholder='正在听…说完再点⏹停止'};
-   r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t;else interim+=t}inp.value=base+finalText+interim};
+   r.onstart=()=>{suppress=false;listening=true;b.textContent='⏹';b.style.background='#7a1f1f';inp.placeholder='正在听…说完再点⏹停止'};
+   r.onresult=e=>{if(suppress){inp.value='';return}let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t;else interim+=t}inp.value=base+finalText+interim};
    r.onerror=e=>{const m=e.error==='not-allowed'||e.error==='service-not-allowed'?'麦克风没授权，允许后再点🎤':e.error==='no-speech'?'没听见声音，再点🎤重试':e.error==='network'?'语音识别网络不通，可用手机键盘🎤':'没听清，再点🎤重试';stopUI(m)};
-   r.onend=()=>{if(listening||rec===r)stopUI(inp.value.trim()?'已转成文字，检查后点发送':hint)};
+   r.onend=()=>{if(suppress){inp.value='';stopUI(hint);return}if(listening||rec===r)stopUI(inp.value.trim()?'已转成文字，检查后点发送':hint)};
    try{r.start()}catch(e){stopUI('语音启动失败，再点🎤重试')}
   };
  }
@@ -739,8 +745,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 
 <script>
-const APP_VERSION='1.6';
+const APP_VERSION='1.7';
 const CHANGELOG=[
+ ['1.7','2026-12-28','会议室提速：回复并行拉取、谁回了状态行实时显示、等待时间延长；发送后输入框立刻清空'],
  ['1.6','2026-12-28','修复手机旧版缓存没反应：双通道发送、自动查新版刷新、发送状态可见'],
  ['1.5','2026-12-28','修复会议室一直正在想：换直连通道，回复秒到'],
  ['1.4','2026-12-28','四人会议：Muse、GPT、豆包、DeepSeek真回复；GPT提速轮询'],
