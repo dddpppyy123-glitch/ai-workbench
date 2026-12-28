@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>3D muse-ai办公楼 · Muse AI 公司</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20"><link rel="icon" type="image/png" href="icon-192.png?v=20">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20"><link rel="icon" type="image/png" href="icon-192.png?v=22">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#07090c;color:#f2ead8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -41,13 +41,13 @@ button{font-family:inherit;cursor:pointer}
 #sheetClose{float:right;background:none;border:none;color:#9aa3ab;font-size:20px}
 #toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:7;background:rgba(13,16,19,.92);border:1px solid #4a3d24;color:#f3c96b;border-radius:99px;padding:8px 16px;font-size:13px;display:none;white-space:nowrap}
 @media(min-width:900px){#card{left:auto;right:22px;width:420px;bottom:92px}.bar{left:auto;right:22px;width:420px}h1{font-size:30px}}
-#installBar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:20;background:rgba(13,16,19,.95);border:1px solid #d9a94e;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.5)}#installBar.show{display:flex}#installBar img{width:44px;height:44px;border-radius:10px}#installBar .t{flex:1;font-size:13px;line-height:1.45}#installBar .t b{font-size:15px;color:#fff}#installBtn{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:10px 14px;font-weight:800}#installClose{background:none;border:none;color:#9aa3ab;font-size:18px}#chatBox{margin-top:12px;border-top:1px solid #39424a;padding-top:10px}#chatMsgs{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:9px}.msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.msg.me{align-self:flex-end;background:#d9a94e;color:#241a08}.msg.them{align-self:flex-start;background:#1c242c;color:#e8e2d2}.msg.sys{align-self:center;background:#2b2f34;color:#b9c7c0;font-size:11px}#chatRow{display:flex;gap:8px}#chatInput{flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:11px 14px;font-size:15px}#chatSend{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800}</style></head><body><div id="installBar"><img src="icon-192.png?v=20" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
+#installBar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:20;background:rgba(13,16,19,.95);border:1px solid #d9a94e;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.5)}#installBar.show{display:flex}#installBar img{width:44px;height:44px;border-radius:10px}#installBar .t{flex:1;font-size:13px;line-height:1.45}#installBar .t b{font-size:15px;color:#fff}#installBtn{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:10px 14px;font-weight:800}#installClose{background:none;border:none;color:#9aa3ab;font-size:18px}#chatBox{margin-top:12px;border-top:1px solid #39424a;padding-top:10px}#chatMsgs{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:9px}.msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.msg.me{align-self:flex-end;background:#d9a94e;color:#241a08}.msg.them{align-self:flex-start;background:#1c242c;color:#e8e2d2}.msg.sys{align-self:center;background:#2b2f34;color:#b9c7c0;font-size:11px}#chatRow{display:flex;gap:8px}#chatInput{flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:11px 14px;font-size:15px}#chatSend{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800}</style></head><body><div id="installBar"><img src="icon-192.png?v=22" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
 <div id="scene"></div><div id="loading" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1626;color:#f6d488;font-size:18px;z-index:99">muse-ai办公楼加载中…</div>
 <div class="hud">
  <div class="kicker">MUSE &amp; CREW · AI 公司</div>
  <h1 id="title">muse-ai办公楼</h1>
  <div class="live"><b>● LIVE</b> <span id="clock"></span> · 共 14 位在线 · muse-ai办公楼 · 一二三层</div>
- <div id="tapHint">👆 双击大楼 / 双击楼层按钮进入 · 双指缩放不会误触</div>
+ <div id="tapHint">👆 点大楼 / 点楼层直接进入 · 点人物跟他对话 · 🔊声音已开</div>
  <div class="stats">
   <span><i style="background:#37e08b"></i>正在干 <b>8</b></span>
   <span><i style="background:#f3c96b"></i>等你拍板 <b>6</b></span>
@@ -57,14 +57,15 @@ button{font-family:inherit;cursor:pointer}
  <div class="pills">
  <button class="pill" id="meetBtn" style="background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:2px solid #ffe9b0;font-size:14px;padding:8px 12px;box-shadow:0 0 16px rgba(217,169,78,.75)">🏢 会议室群聊</button>
  <button class="pill viewbtn on" data-view="pano">🏙 楼外</button>
- <button class="pill viewbtn ghost" data-view="1" title="双击进入一层">一层·双击</button>
- <button class="pill viewbtn ghost" data-view="2" title="双击进入二层">二层·双击</button>
- <button class="pill viewbtn ghost" data-view="3" title="双击进入三层">三层·双击</button>
+ <button class="pill viewbtn ghost" data-view="1">一层</button>
+ <button class="pill viewbtn ghost" data-view="2">二层</button>
+ <button class="pill viewbtn ghost" data-view="3">三层</button>
+ <button class="pill" id="ttsBtn" style="background:linear-gradient(180deg,#37e08b,#159a5c);color:#06280f;border:2px solid #b8ffd9;font-weight:800">🔊 声音开</button>
  <button class="pill ghost" id="moreBtn">更多 ▾</button>
 </div>
 <div class="pills" id="moreRow" style="display:none;margin-top:6px">
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v2.1 更新记录</button><button class="pill" id="ttsBtn">🔊 朗读开</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v2.2 更新记录</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 <script>document.getElementById('moreBtn').onclick=function(){var r=document.getElementById('moreRow'),open=r.style.display!=='none';r.style.display=open?'none':'flex';this.textContent=open?'更多 ▾':'收起 ▴'};</script>
@@ -99,7 +100,7 @@ const dailyHTML=`<h2 style="color:#fff;margin:0 0 10px">📰 每日汇报 · 202
 <p><b style="color:#f3c96b">抖音（四喜丸子）</b><br>《为什么大家都想去玩壹原始？》播放 1.8 万、点赞 123、评论 105、收藏 32、分享 67。<br>《抢件装备就叫跑单？》播放 331、点赞 3、评论 18。<br>评论自动回复每小时一轮，最新一轮代回 1 条，未回复 0。</p>
 <p><b style="color:#f3c96b">多平台同步</b><br>微信视频号 3 条已发布公开。B站前两条已投稿，第三条《重点更新》已上传待确认提交。今日头条被“账号信息未完善/认证频繁”拦住，未发布。</p>
 <p><b style="color:#f3c96b">壹原始系列</b><br>第二部《世外桃源重点更新》已发抖音，播放 71、点赞 2。29 号 15:00 公测，1 月 8 日 18:00 正式开区。每天最少 2 部、防限流，封面带“壹原始”。</p>
-<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v2.1：会议室入口放最前面+更多展开，点人物NPC对话框互动；金句卡、回复速度榜、楼层号，会议提速，发送后输入框立刻清空。</p>
+<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v2.2：重要功能一排（会议室/楼外/一二三层/声音）+更多展开；单击进楼层；会议室和NPC回复朗读出声，点发送即解锁语音。</p>
 <p><b style="color:#f3c96b">等老大拍板</b><br>壹原始第二部备稿是否开工；带货号小猪佩琪实名与保证金；Gmail 授权；开源项目确认编号；头条账号完善。</p>`;
 const ip=document.getElementById('infoPanel'),ib=document.getElementById('infoBody');
 document.getElementById('charterBtn').onclick=()=>{ib.innerHTML=charterHTML;ip.style.display='block'};
@@ -370,7 +371,7 @@ box(6.4,.07,.1,M.gold,0,2.64,D/2+2.52,ext);
 for(let i=0;i<3;i++)box(7-i*.7,.14,1.1-i*.25,new THREE.MeshStandardMaterial({color:0x3a4149,roughness:.5}),0,.07+i*.13,D/2+2.9-i*.28,ext);
 const doorSign=textSprite('MUSE AI 公司总部',{size:46,color:'#f3c96b',bg:'rgba(8,10,14,.8)',scale:1.05});
 doorSign.position.set(0,3.35,D/2+1.4);ext.add(doorSign);
-const enterSign=textSprite('👆 双击进入室内',{size:40,color:'#fff',bg:'rgba(20,90,55,.88)',scale:.95});
+const enterSign=textSprite('👆 点大楼进入室内',{size:40,color:'#fff',bg:'rgba(20,90,55,.88)',scale:.95});
 enterSign.position.set(0,11.3,2.5);ext.add(enterSign);
 // 园区地面：广场、草坪
 const plaza=new THREE.Mesh(new THREE.PlaneGeometry(64,44),new THREE.MeshStandardMaterial({color:0xb8c4cc,roughness:.6,metalness:.15}));
@@ -488,7 +489,7 @@ function npcFace(name){for(const k in NPC_FACE)if(name.includes(k))return NPC_FA
 function favor(name,add){let n=0;try{n=+localStorage.getItem('favor-'+name)||0;if(add){n+=add;localStorage.setItem('favor-'+name,n)}}catch(e){}
  const el=document.getElementById('npcFavor');if(el)el.textContent='好感 '+'♥'.repeat(Math.min(5,1+Math.floor(n/3)))+'☆'.repeat(Math.max(0,4-Math.floor(n/3)))+' · 互动 '+n+' 次';return n}
 let typeTimer=null;
-function showCard(info){curInfo=info;renderChat();
+function showCard(info){if(window.unlockVoice)unlockVoice('点人物');curInfo=info;renderChat();
  document.getElementById('cName').textContent=info.name;
  const b=document.getElementById('cBadge');b.textContent=info.badge;b.className='badge '+info.cls;
  document.getElementById('cMeta').textContent=info.meta;
@@ -505,6 +506,7 @@ function saveHist(h){localStorage.setItem('chat-'+curInfo.name,JSON.stringify(h.
 function renderChat(){if(!curInfo)return;const h=hist();chatMsgs.innerHTML=h.length?h.map(m=>'<div class="msg '+m.r+'">'+m.t.replace(/</g,'&lt;')+'</div>').join(''):'<div class="msg sys">直接对话，在下面输入发送</div>';chatMsgs.scrollTop=chatMsgs.scrollHeight}
 function pushMsg(r,t){const h=hist();h.push({r,t});saveHist(h);renderChat()}
 async function sendChat(){
+ if(window.unlockVoice)unlockVoice('人物对话');
  const text=chatInput.value.trim();chatInput.value='';chatInput.dispatchEvent(new Event('wb-sent'));if(!text||!curInfo)return;pushMsg('me',text);favor(curInfo.name,1);
  const name=curInfo.name;
  const who=['Muse','GPT','豆包','DeepSeek'].find(w=>name.includes(w));
@@ -536,11 +538,7 @@ renderer.domElement.addEventListener('pointerup',e=>{
  ray.setFromCamera(ptr,camera);
  const hit=ray.intersectObjects(clickables,false)[0];
  if(hit&&hit.object.userData.enterBuilding&&view==='pano'){
-  if(now-lastBldTap.t<700&&Math.hypot(e.clientX-lastBldTap.x,e.clientY-lastBldTap.y)<70){
-   lastBldTap={t:0,x:0,y:0};setView('1');return;            // 双击大楼才进
-  }
-  lastBldTap={t:now,x:e.clientX,y:e.clientY};
-  toast('再点一次 · 双击大楼进入一层');return;              // 单击不进
+  setView('1');return; // 单击大楼直接进一层
  }
  if(view!=='pano'&&hit&&hit.object.userData.info)showCard(hit.object.userData.info);
 });
@@ -599,17 +597,12 @@ function setView(v){
  document.querySelectorAll('.viewbtn').forEach(b=>{
   const on=b.dataset.view===v;b.classList.toggle('on',on);b.classList.toggle('ghost',!on);});
  card.classList.remove('show');
- if(v==='pano')toast('muse-ai办公楼 · 双击大楼进入');
+ if(v==='pano')toast('muse-ai办公楼 · 点大楼进入');
  else toast(c.title+' · 点工位看详情');
 }
-const _floorTap={};
 document.querySelectorAll('.viewbtn').forEach(b=>b.onclick=()=>{
  const v=b.dataset.view;
- if(v==='pano'){patrolOn=false;patrolBtn.textContent='▶ 巡视一圈';setView('pano');return} // 回楼外单击即可
- const now=Date.now();
- if(now-(_floorTap[v]||0)<700){_floorTap[v]=0;b.classList.remove('arm');patrolOn=false;patrolBtn.textContent='▶ 巡视一圈';setView(v);return} // 双击进楼层
- _floorTap[v]=now;b.classList.add('arm');setTimeout(()=>b.classList.remove('arm'),550);
- toast('再点一次 · 双击进入'+({1:'一层',2:'二层',3:'三层'}[v])); // 单击不进，防缩放误触
+ patrolOn=false;patrolBtn.textContent='▶ 巡视一圈';setView(v); // 单击直接进
 });
 window.__wb={get view(){return view},setView,showCard,npc(name){const o=clickables.find(o=>o.userData.info&&o.userData.info.name.includes(name));if(o)showCard(o.userData.info);return !!o}};
 
@@ -716,7 +709,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
 <div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse· GPT · 豆包 · DeepSeek</div>
 
-<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v2.1 通道检查中…</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
+<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v2.2 通道检查中…</div><div id="voiceStatus" style="font-size:12px;color:#f6d488;margin-bottom:6px">🔊 声音已开：点发送后回复会朗读出来，没声点顶部「声音开」试听</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
 <div id="meetMsgs" style="height:26vh;min-height:110px;overflow:auto;display:flex;flex-direction:column;gap:8px;border:1px solid #2b333c;border-radius:14px;padding:10px;margin-bottom:10px;background:#0d1117"></div>
 <div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
 <div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
@@ -734,9 +727,10 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。Muse、GPT、豆包、DeepSeek四人都在，老大发话。'},{r:'them',t:'Muse：老大发话，我派活，大家一起答。'}];
  function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse(总经理)?：/,'').replace(/^Muse[： ]/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map((m,i)=>'<div class="msg '+m.r+'"><span style="opacity:.55;font-size:10px">#'+(i+1)+'楼 </span>'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;const qc=document.getElementById('quoteCard');if(qc){const q=[...hist].reverse().find(m=>m.r==='them'&&!m.t.includes('正在想'));if(q)qc.textContent='💬 金句卡：'+q.t.slice(0,70)}try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}}
- const openMeet=()=>{mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v2.1 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
+ const openMeet=()=>{if(window.unlockVoice)unlockVoice('会议室');mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v2.2 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
  document.getElementById('meetClose').onclick=()=>mp.style.display='none';document.addEventListener('visibilitychange',()=>{if(document.hidden)render()});window.addEventListener('beforeunload',()=>{try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}});
  function send(){
+  if(window.unlockVoice)unlockVoice('发送');
   const text=mi.value.trim();mi.value='';mi.dispatchEvent(new Event('wb-sent'));if(!text)return;
   hist.push({r:'me',t:'老大：'+text});
   const slots={};['Muse','GPT','豆包','DeepSeek'].forEach(w=>{slots[w]=hist.length;hist.push({r:'them',t:w+' 正在想…'})});render();
@@ -787,8 +781,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 
 <script>
-const APP_VERSION='2.1';
+const APP_VERSION='2.2';
 const CHANGELOG=[
+ ['2.2','2026-12-28','听不到声音修复：声音开关放顶部一排最显眼、默认开，点发送/点人物/点会议室时先解锁手机语音，回复回来逐句朗读（中文语音、各人音色、失败有提示）；取消双击，点大楼/点一二三层单击直接进；顶部只放重要的一排：会议室、楼外、一二三层、声音，后面「更多 ▾」展开其余'],
  ['2.1','2026-12-28','会议室群聊放顶部第一个最显眼，底部也有会议室按钮，其余功能收进「更多 ▾」展开，不再横滑藏起来；点人物打开网游NPC对话框：大头像、称号状态、好感度、逐字对话、问工作/派活/夸他/闲聊选项+自由输入，Muse/GPT/豆包/DeepSeek真回复，动物Agent如实标注；双击判定放宽防误触'],
  ['2.0','2026-12-28','手机桌面图标改 Muse 标志风（简洁渐变环标、高辨识度，旧图标删掉重加即换新）；进楼层改双击：双击大楼/双击一二三层按钮才进入，单击只提示，双指缩放和拖动不再误触；顶部按钮单行横滑不挡画面；每日汇报与大屏数据更新（壹原始1.8万播放）'],
  ['1.9','2026-12-28','持续更新：会议回复拉取提速、状态行秒数实时；金句卡/速度榜/楼层号打磨；全景绿植加密、白云加朵；每日汇报与大屏更新真实数据（壹原始1.7万播放）；总经理 Muse；桌面图标换新（办公楼+蓝天白云+MUSE牌）'],
@@ -828,23 +823,53 @@ if('serviceWorker' in navigator){
 </script>
 
 <script>
-window.__ttsOn=true;if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
-const VOICES={Muse:{pitch:.8,rate:1},GPT:{pitch:1.15,rate:1.02},'豆包':{pitch:1.4,rate:1.05},DeepSeek:{pitch:.6,rate:.95}};
-window.speakAs=function(who,text){
- if(!window.__ttsOn||!window.speechSynthesis)return;
+window.__ttsOn=true;window.__voiceUnlocked=false;window.__voiceLog=[];
+function voiceStatus(t){window.__voiceLog.push(t);const el=document.getElementById('voiceStatus');if(el)el.textContent=t;const h=document.getElementById('tapHint');}
+function pickVoice(who){try{const vs=speechSynthesis.getVoices();const zh=vs.filter(x=>x.lang&&x.lang.toLowerCase().startsWith('zh'));const pool=zh.length?zh:vs;if(!pool.length)return null;const pref=pool.find(x=>/xiaoxiao|tingting|meijia|huihui|yaoyao|female|女/i.test(x.name))||pool[0];const idx={Muse:0,GPT:1,'豆包':2,DeepSeek:3}[who]||0;return pool[idx%pool.length]||pref}catch(e){return null}}
+window.unlockVoice=function(from){
+ if(!window.speechSynthesis){voiceStatus('🔇 这台手机浏览器不支持朗读，换浏览器试试');return false}
  try{
-  const u=new SpeechSynthesisUtterance(text.replace(/^(GPT|Muse总经理|豆包|DeepSeek)：/,''));
-  u.lang='zh-CN';const v=VOICES[who]||VOICES.Muse;u.pitch=v.pitch;u.rate=v.rate;
-  const vs=speechSynthesis.getVoices().filter(x=>x.lang&&x.lang.startsWith('zh'));
-  if(vs.length)u.voice=vs[{Muse:0,GPT:1,'豆包':2,DeepSeek:3}[who]%vs.length]||vs[0];
+  speechSynthesis.getVoices();speechSynthesis.resume();
+  if(window.__voiceUnlocked)return true;
+  const u=new SpeechSynthesisUtterance('声音已打开');
+  u.lang='zh-CN';u.volume=1;u.rate=1.05;u.pitch=1;const v=pickVoice('Muse');if(v)u.voice=v;
+  u.onstart=()=>{window.__voiceUnlocked=true;voiceStatus('🔊 声音已解锁（'+from+'），回复会朗读出来')};
+  u.onend=()=>{window.__voiceUnlocked=true};
+  u.onerror=e=>{voiceStatus('🔇 朗读被拦：'+(e.error||'未知')+'，点顶部「声音开」再试，检查手机音量/静音')};
   speechSynthesis.speak(u);
- }catch(e){}
+  // some browsers never fire onstart for short text; mark after speak call in gesture
+  setTimeout(()=>{if(!window.__voiceUnlocked){window.__voiceUnlocked=true;voiceStatus('🔊 声音已解锁（'+from+'），回复会朗读出来')}},350);
+  return true;
+ }catch(e){voiceStatus('🔇 朗读启动失败：'+e.message);return false}
 };
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{speechSynthesis.getVoices()}}
+document.addEventListener('pointerdown',()=>{if(window.__ttsOn&&!window.__voiceUnlocked)unlockVoice('点按')},{once:false});
+const VOICES={Muse:{pitch:.85,rate:1.02},GPT:{pitch:1.12,rate:1.04},'豆包':{pitch:1.35,rate:1.06},DeepSeek:{pitch:.65,rate:.98}};
+window.speakAs=function(who,text){
+ if(!window.__ttsOn){voiceStatus('🔇 声音关着，点顶部「声音开」打开');return}
+ if(!window.speechSynthesis){voiceStatus('🔇 这台手机浏览器不支持朗读');return}
+ try{
+  speechSynthesis.resume();
+  const clean=String(text).replace(/^(GPT|Muse|豆包|DeepSeek)[： ]/,'').replace(/[#*`]/g,'').slice(0,220);
+  const parts=clean.split(/(?<=[。！？；\n])/).filter(x=>x.trim());
+  (parts.length?parts:[clean]).forEach(part=>{
+   const u=new SpeechSynthesisUtterance(part.trim());
+   u.lang='zh-CN';u.volume=1;const v=VOICES[who]||VOICES.Muse;u.pitch=v.pitch;u.rate=v.rate;
+   const voice=pickVoice(who);if(voice)u.voice=voice;
+   u.onstart=()=>voiceStatus('🔊 正在朗读 '+who+' 的回复…');
+   u.onerror=e=>voiceStatus('🔇 朗读失败：'+(e.error||'未知')+'，点顶部「声音开」试听，检查音量');
+   speechSynthesis.speak(u);
+  });
+  window.__lastSpeak={who,text:clean,at:Date.now(),pending:speechSynthesis.pending,speaking:speechSynthesis.speaking,voices:speechSynthesis.getVoices().length};
+ }catch(e){voiceStatus('🔇 朗读失败：'+e.message)}
+};
+// Chrome Android sometimes pauses queue; keep it alive
+setInterval(()=>{try{if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.resume()}catch(e){}},4000);
 document.getElementById('ttsBtn').onclick=function(){
- window.__ttsOn=!window.__ttsOn;
- this.textContent=window.__ttsOn?'🔊 朗读开':'🔇 朗读关';
- if(!window.__ttsOn&&window.speechSynthesis)speechSynthesis.cancel();
- if(window.__ttsOn)speakAs('Muse','朗读已打开，老大能在手机听到我们说话了');
+ if(!window.__ttsOn){window.__ttsOn=true;this.textContent='🔊 声音开';window.__voiceUnlocked=false;unlockVoice('声音开关');setTimeout(()=>speakAs('Muse','老大，声音打开了，会议室和人物回复都会朗读出来。'),450);return}
+ // already on: tap = test voice (so boss can verify)
+ window.__voiceUnlocked=false;unlockVoice('试听');
+ setTimeout(()=>speakAs('Muse','老大，这是试听。声音正常，回复会这样朗读出来。'),450);
 };
 </script>
 <script>
