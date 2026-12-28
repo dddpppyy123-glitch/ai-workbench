@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>3D muse-ai办公楼 · Muse AI 公司</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=28"><link rel="icon" type="image/png" href="icon-192.png?v=28">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=29"><link rel="icon" type="image/png" href="icon-192.png?v=29">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#07090c;color:#f2ead8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -41,13 +41,13 @@ button{font-family:inherit;cursor:pointer}
 #sheetClose{float:right;background:none;border:none;color:#9aa3ab;font-size:20px}
 #toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:7;background:rgba(13,16,19,.92);border:1px solid #4a3d24;color:#f3c96b;border-radius:99px;padding:8px 16px;font-size:13px;display:none;white-space:nowrap}
 @media(min-width:900px){#card{left:auto;right:22px;width:420px;bottom:92px}.bar{left:auto;right:22px;width:420px}h1{font-size:30px}}
-#installBar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:20;background:rgba(13,16,19,.95);border:1px solid #d9a94e;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.5)}#installBar.show{display:flex}#installBar img{width:44px;height:44px;border-radius:10px}#installBar .t{flex:1;font-size:13px;line-height:1.45}#installBar .t b{font-size:15px;color:#fff}#installBtn{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:10px 14px;font-weight:800}#installClose{background:none;border:none;color:#9aa3ab;font-size:18px}#chatBox{margin-top:12px;border-top:1px solid #39424a;padding-top:10px}#chatMsgs{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:9px}.msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.msg.me{align-self:flex-end;background:#d9a94e;color:#241a08}.msg.them{align-self:flex-start;background:#1c242c;color:#e8e2d2}.msg.sys{align-self:center;background:#2b2f34;color:#b9c7c0;font-size:11px}#chatRow{display:flex;gap:8px}#chatInput{flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:11px 14px;font-size:15px}#chatSend{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800}</style></head><body><div id="installBar"><img src="icon-192.png?v=28" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
+#installBar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:20;background:rgba(13,16,19,.95);border:1px solid #d9a94e;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.5)}#installBar.show{display:flex}#installBar img{width:44px;height:44px;border-radius:10px}#installBar .t{flex:1;font-size:13px;line-height:1.45}#installBar .t b{font-size:15px;color:#fff}#installBtn{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:10px 14px;font-weight:800}#installClose{background:none;border:none;color:#9aa3ab;font-size:18px}#chatBox{margin-top:12px;border-top:1px solid #39424a;padding-top:10px}#chatMsgs{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:9px}.msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.msg.me{align-self:flex-end;background:#d9a94e;color:#241a08}.msg.them{align-self:flex-start;background:#1c242c;color:#e8e2d2}.msg.sys{align-self:center;background:#2b2f34;color:#b9c7c0;font-size:11px}#chatRow{display:flex;gap:8px}#chatInput{flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:11px 14px;font-size:15px}#chatSend{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800}</style></head><body><div id="installBar"><img src="icon-192.png?v=29" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
 <div id="scene"></div><div id="loading" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1626;color:#f6d488;font-size:18px;z-index:99">muse-ai办公楼加载中…</div>
 <div class="hud">
  <div class="kicker">MUSE &amp; CREW · AI 公司</div>
  <h1 id="title">muse-ai办公楼</h1>
  <div class="live"><b>● LIVE</b> <span id="clock"></span> · 共 14 位在线 · muse-ai办公楼 · 一二三层</div>
- <div id="tapHint">👆 点大楼/楼层直接进 · 双击人物互动对话 · 🔊声音已开</div>
+ <div id="tapHint">👆 点大楼/楼层直接进 · 点一下人物就互动对话 · 🔊声音已开</div>
  <div class="stats">
   <span><i style="background:#37e08b"></i>正在干 <b>8</b></span>
   <span><i style="background:#f3c96b"></i>等你拍板 <b>6</b></span>
@@ -66,7 +66,7 @@ button{font-family:inherit;cursor:pointer}
 <div class="pills" id="moreRow" style="display:none;margin-top:6px">
  <button class="pill" id="empBtn">👥 员工名单（兜底）</button>
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v2.8 更新记录</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v2.9 更新记录</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 <script>
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <div id="toast"></div>
 <div id="empPanel" style="position:fixed;left:12px;right:12px;top:190px;z-index:12;background:rgba(11,13,16,.97);border:1px solid #5ec8e6;border-radius:18px;padding:14px;display:none;max-height:52vh;overflow:auto">
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#fff;font-size:17px">👥 员工名单 · 点名字跟他对话</b><button id="empClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
-<div style="font-size:12px;color:#9fb0a8;margin:6px 0 10px">兜底名单：正常请双击人物本体互动；名单点名字也可打开。</div>
+<div style="font-size:12px;color:#9fb0a8;margin:6px 0 10px">兜底名单：正常点一下人物本体就打开；名单点名字也可打开。</div>
 <div id="empList" style="display:flex;flex-wrap:wrap;gap:8px"><button class="pill emp-name" data-floor="1" data-name="Muse">一楼 · Muse</button><button class="pill emp-name" data-floor="1" data-name="GPT">一楼 · GPT</button><button class="pill emp-name" data-floor="1" data-name="豆包">一楼 · 豆包</button><button class="pill emp-name" data-floor="1" data-name="DeepSeek">一楼 · DeepSeek</button><button class="pill emp-name" data-floor="1" data-name="小狸 · 自媒体">一楼 · 小狸 · 自媒体</button><button class="pill emp-name" data-floor="1" data-name="团团 · 健康">一楼 · 团团 · 健康</button><button class="pill emp-name" data-floor="1" data-name="夜班 · 工作">一楼 · 夜班 · 工作</button><button class="pill emp-name" data-floor="1" data-name="阿金 · 投资">一楼 · 阿金 · 投资</button><button class="pill emp-name" data-floor="1" data-name="跳跳 · 日常">一楼 · 跳跳 · 日常</button><button class="pill emp-name" data-floor="1" data-name="阿鹦 · 社交">一楼 · 阿鹦 · 社交</button><button class="pill emp-name" data-floor="1" data-name="橘座 · 购物">一楼 · 橘座 · 购物</button><button class="pill emp-name" data-floor="1" data-name="信使 · 邮箱">一楼 · 信使 · 邮箱</button><button class="pill emp-name" data-floor="1" data-name="灵灵 · 灵感">一楼 · 灵灵 · 灵感</button><button class="pill emp-name" data-floor="1" data-name="头狼 · 创业">一楼 · 头狼 · 创业</button><button class="pill emp-name" data-floor="2" data-name="研发区">二楼 · 研发区</button><button class="pill emp-name" data-floor="2" data-name="直播间">二楼 · 直播间</button><button class="pill emp-name" data-floor="2" data-name="吧台">二楼 · 吧台</button><button class="pill emp-name" data-floor="1" data-name="休息娱乐区">一楼 · 休息娱乐区</button><button class="pill emp-name" data-floor="3" data-name="秘书">三层 · 秘书</button><button class="pill emp-name" data-floor="3" data-name="董事长办公室">三层 · 董事长办公室</button></div></div>
 <div id="card"><div style="display:flex;gap:12px;align-items:center"><div id="npcAvatar" style="width:84px;height:84px;flex:0 0 84px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:npcBob 2.2s ease-in-out infinite"></div><div style="flex:1;min-width:0"><h2 id="cName"></h2><span class="badge" id="cBadge"></span><div class="meta" id="cMeta"></div><div id="npcFavor" style="font-size:12px;color:#ff8fab"></div></div></div><button id="close">× 关闭</button>
  <p id="cDesc" style="margin-top:10px"></p><div class="quote" id="cQuote"></div>
@@ -112,7 +112,7 @@ const dailyHTML=`<h2 style="color:#fff;margin:0 0 10px">📰 每日汇报 · 202
 <p><b style="color:#f3c96b">抖音（四喜丸子）</b><br>《为什么大家都想去玩壹原始？》播放 1.8 万、点赞 123、评论 105、收藏 32、分享 67。<br>《抢件装备就叫跑单？》播放 331、点赞 3、评论 18。<br>评论自动回复每小时一轮，最新一轮代回 1 条，未回复 0。</p>
 <p><b style="color:#f3c96b">多平台同步</b><br>微信视频号 3 条已发布公开。B站前两条已投稿，第三条《重点更新》已上传待确认提交。今日头条被“账号信息未完善/认证频繁”拦住，未发布。</p>
 <p><b style="color:#f3c96b">壹原始系列</b><br>第二部《世外桃源重点更新》已发抖音，播放 71、点赞 2。29 号 15:00 公测，1 月 8 日 18:00 正式开区。每天最少 2 部、防限流，封面带“壹原始”。</p>
-<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v2.8：重要一排+更多（名单兜底在更多里）；单击进楼层；双击人物本体互动、走动去休息区、跨层走楼梯；三层秘书互动；回复朗读出声。</p>
+<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v2.9：重要一排+更多（名单兜底在更多里）；单击进楼层；点一下人物互动、人物有情绪自己聊天、豪华办公楼内部升级、走动去休息区、跨层走楼梯；三层秘书互动；回复朗读出声。</p>
 <p><b style="color:#f3c96b">等老大拍板</b><br>壹原始第二部备稿是否开工；带货号小猪佩琪实名与保证金；Gmail 授权；开源项目确认编号；头条账号完善。</p>`;
 const ip=document.getElementById('infoPanel'),ib=document.getElementById('infoBody');
 document.getElementById('charterBtn').onclick=()=>{ib.innerHTML=charterHTML;ip.style.display='block'};
@@ -168,7 +168,7 @@ function textSprite(text,{size=44,color='#fff',bg=null,scale=1}={}){
 }
 
 /* ---------- 三层玻璃楼 ---------- */
-const W=15,D=6.4,floorY=[0,3.1,6.2];
+const W=17.6,D=7.8,floorY=[0,3.1,6.2];
 floorY.forEach((y,i)=>{
  box(W,.22,D,M.floor,0,y-.11,0);
  box(W,.07,.08,M.gold,0,y+.02,D/2);
@@ -188,6 +188,50 @@ const sign=textSprite('MUSE  AI  公 司',{size:52,color:'#f3c96b',scale:1.15});
 [['一楼 · 执行层',0],['二楼 · 运营层',3.1],['三楼 · 董事长层',6.2]].forEach(([t,y])=>{
  const s=textSprite(t,{size:34,color:'#f3c96b',bg:'rgba(10,12,14,.72)',scale:.8});s.position.set(-W/2+1.55,y+2.55,D/2+.25);scene.add(s);
 });
+
+
+/* ---------- 豪华升级：大堂/地毯/吊灯/绿植/总裁办 ---------- */
+(function luxury(){
+ const carpet=(w,d,col,x,y,z)=>{const m=box(w,.035,d,new THREE.MeshStandardMaterial({color:col,roughness:.95}),x,y+.02,z,scene,false);m.receiveShadow=true;
+  box(w,.04,.07,M.gold,x,y+.025,z-d/2,scene,false);box(w,.04,.07,M.gold,x,y+.025,z+d/2,scene,false);return m};
+ // 三层地毯：大堂红毯 / 运营层深蓝 / 总裁层酒红
+ carpet(13,3.4,0x7a1f2b,0,0,1.5);carpet(13,3.4,0x1d3557,0,3.1,1.5);carpet(12,3.8,0x5c1a24,0,6.2,1.2);
+ // 大堂前台 + 金字
+ box(3.4,.95,.8,M.woodDark,0,.48,2.95);box(3.6,.08,.95,M.gold,0,.99,2.95);
+ const lobby=textSprite('✦ 大 堂 ✦',{size:40,color:'#f3c96b',bg:'rgba(20,14,6,.8)',scale:.9});lobby.position.set(0,2.62,2.9);scene.add(lobby);
+ // 水晶吊灯（每层两盏，环+垂珠，发光不加真实光源保流畅）
+ floorY.forEach(y=>{[-4.2,4.2].forEach(x=>{
+  cyl(.025,.025,.5,M.gold,x,y+2.68,.6,scene,8);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.62,.045,10,36),M.gold);
+  ring.rotation.x=Math.PI/2;ring.position.set(x,y+2.42,.6);scene.add(ring);
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
+   sph(.055,new THREE.MeshBasicMaterial({color:0xfff0c4}),x+Math.cos(a)*.62,y+2.30,.6+Math.sin(a)*.62,scene);}
+  sph(.13,new THREE.MeshBasicMaterial({color:0xffe9b0}),x,y+2.38,.6,scene);
+ });});
+ // 金色立柱包边 + 墙面木饰面
+ floorY.forEach(y=>{[-8.55,-4.4,0,4.4,8.55].forEach(x=>box(.20,2.9,.20,M.gold,x,y+1.45,D/2-.02,scene,false));
+  for(let x=-7.5;x<=7.5;x+=2.5)box(1.7,2.2,.06,M.wood,x,y+1.35,-D/2+.10,scene,false);});
+ // 绿植盆栽（各层两侧+工位间）
+ const plant=(x,y,z,s=1)=>{cyl(.26*s,.20*s,.42*s,M.gold,x,y+.21*s,z,scene,16);
+  [[0,.85,0,.42],[.28,.68,.12,.30],[-.28,.70,-.08,.32]].forEach(([dx,dy,dz,r])=>
+   sph(r*s,new THREE.MeshStandardMaterial({color:0x2e8b57,roughness:.9}),x+dx*s,y+dy*s,z+dz*s,scene));};
+ floorY.forEach(y=>{plant(-8.0,y,2.9);plant(8.0,y,2.9);plant(-8.0,y,-2.9,.85);plant(8.0,y,-2.9,.85);});
+ plant(-2.3,0,2.9,.8);plant(2.3,0,2.9,.8);plant(3.2,6.2,2.9,.9);
+ // 总裁办公室升级：大班台金边+书柜墙+会客沙发+秘书位
+ box(3.6,.12,1.3,M.woodDark,-3.4,6.95,-1.6);box(3.6,.75,.12,M.wood,-3.4,6.55,-2.2);
+ box(3.7,.06,1.4,M.gold,-3.4,7.03,-1.6,scene,false);
+ for(let i=0;i<5;i++)box(.9,2.3,.32,M.woodDark,-6.8+i*1.05,7.35,-3.45);
+ for(let i=0;i<20;i++)box(.10,.55,.20,new THREE.MeshStandardMaterial({color:[0x8a3324,0x24507a,0x2e6b46,0xc9a45c][i%4],roughness:.7}),-7.1+(i%10)*.42,7.0+Math.floor(i/10)*.75,-3.26,scene,false);
+ box(2.4,.55,.95,new THREE.MeshStandardMaterial({color:0x4a2430,roughness:.85}),3.6,6.48,-1.8);
+ box(2.4,.75,.22,new THREE.MeshStandardMaterial({color:0x4a2430,roughness:.85}),3.6,6.85,-2.25);
+ // 秘书位：专属工位+台灯+名牌
+ box(1.7,.08,.75,M.wood,1.9,6.78,2.75);box(1.7,.65,.08,M.woodDark,1.9,6.42,2.42);
+ box(.72,.46,.05,M.metal,1.9,7.12,2.58);sph(.09,new THREE.MeshBasicMaterial({color:0xffe9b0}),2.62,7.15,2.8,scene);
+ const secTag=textSprite('秘书位',{size:34,color:'#ffd3e6',bg:'rgba(40,16,30,.85)',scale:.7});secTag.position.set(1.9,7.75,2.75);scene.add(secTag);
+ const bossTag=textSprite('👑 总裁办公室',{size:38,color:'#f3c96b',bg:'rgba(20,14,6,.85)',scale:.95});bossTag.position.set(-3.4,8.75,-1.6);scene.add(bossTag);
+ // 会议室/休息区标识升级
+ const meetTag=textSprite('🏢 豪华会议室',{size:36,color:'#bfe9ff',bg:'rgba(8,20,34,.85)',scale:.85});meetTag.position.set(-4.5,5.75,-1.5);scene.add(meetTag);
+})();
 
 /* ---------- 一楼数据大屏（正对入口，屏前留空） ---------- */
 function screenTexture(){
@@ -277,7 +321,7 @@ function workstation(x,y,z,color,info,ear=false,ry=0){
  const tag=textSprite(info.name,{size:36,color:'#fff',bg:'rgba(8,10,12,.78)',scale:.62});
  tag.position.set(0,2.28,.3);tag.userData.info=info;g.add(tag);clickables.push(tag);
  // 大热区：整工位+人物都能点，手机好点中
- const hitBox=box(1.7,2.5,1.5,new THREE.MeshBasicMaterial({visible:false}),0,1.15,.25,g,false);
+ const hitBox=box(2.05,2.9,1.85,new THREE.MeshBasicMaterial({visible:false}),0,1.15,.25,g,false);
  hitBox.userData.info=info;clickables.push(hitBox);
  const lampColor=info.cls==='b-work'?0x37e08b:info.cls==='b-wait'?0xf3c96b:info.cls==='b-block'?0xff5544:0x8a939c;
  r.userData.lamp.material.color.setHex(lampColor);
@@ -411,7 +455,7 @@ const dog=robot(0x8a4b6b,false);dog.position.set(-.6,6.2,2.15);scene.add(dog);ro
  [-1,1].forEach(sd=>{const shoe=sph(.09,new THREE.MeshStandardMaterial({color:0x111111,roughness:.35}),sd*.13,-.06,.16,dog);shoe.scale.set(1,.5,1.6)});
  const folder=box(.34,.44,.035,new THREE.MeshStandardMaterial({color:0xd9a94e,roughness:.6}),.42,.48,.34,dog);folder.rotation.z=-.18;folder.rotation.y=.3;
  const tag=textSprite('秘书',{size:38,color:'#ffd3e6',bg:'rgba(40,16,30,.82)',scale:.66});tag.position.set(0,2.05,.1);tag.userData.info=dogInfo;dog.add(tag);clickables.push(tag);
- const hit=box(1.25,2.3,1.1,new THREE.MeshBasicMaterial({visible:false}),0,.95,0,dog,false);hit.userData.info=dogInfo;clickables.push(hit);
+ const hit=box(1.75,2.75,1.55,new THREE.MeshBasicMaterial({visible:false}),0,.95,0,dog,false);hit.userData.info=dogInfo;clickables.push(hit);
  dog.traverse(o=>{if(o.isMesh&&!o.userData.info){o.userData.info=dogInfo;clickables.push(o)}});
  employeeRegistry.push({info:dogInfo,g:dog,r:dog,floor:'3'});
 })();
@@ -451,6 +495,9 @@ function _routePoint(route,dist){
 function _routeLen(route){let L=0;for(let i=0;i<route.length-1;i++)L+=route[i].p.distanceTo(route[i+1].p);return L}
 function tickWalkers(t){
  const dt=Math.min(.05,Math.max(.001,t-_walkLastT||.016));_walkLastT=t;
+ if(window.__pausedName&&!window.__pauseSince)window.__pauseSince=t;
+ if(!window.__pausedName&&window.__pauseSince){window.__pauseAccum=(window.__pauseAccum||0)+(t-window.__pauseSince);window.__pauseSince=0}
+ const tEff=t-(window.__pauseAccum||0)-(window.__pauseSince?t-window.__pauseSince:0);
  walkers.forEach((wk,i)=>{
   const r=wk.r;
   if(!wk.routeOut){
@@ -473,7 +520,7 @@ function tickWalkers(t){
    wk.speed=1.02;wk.workT=20;wk.restT=15;
    wk.cycle=wk.workT+wk.lenOut/wk.speed+wk.restT+wk.lenBack/wk.speed+4;
   }
-  const cyc=(t+wk.phase*1.7)%wk.cycle;
+  const cyc=(tEff+wk.phase*1.7)%wk.cycle;
   let state='',route=null,dist=0;
   const tWalk=wk.workT,tRest=tWalk+wk.lenOut/wk.speed,tBack=tRest+wk.restT,tHome=tBack+wk.lenBack/wk.speed;
   if(cyc<tWalk)state='work';
@@ -489,7 +536,7 @@ function tickWalkers(t){
   if(state==='walk'&&route){
     const {pos,dir,stair}=_routePoint(route,dist);
     r.position.copy(pos);
-    r.position.y+=Math.abs(Math.sin(t*5.2+i*1.3))*.016; // 轻微脚步起伏，不蹦
+    r.position.y+=Math.abs(Math.sin(t*5.2*(wk.e.moodSpeed||1)+i*1.3))*.016*(wk.e.moodBob||1); // 情绪影响步伐起伏，不蹦
     const desired=Math.atan2(dir.x,dir.z);
     let diff=desired-r.rotation.y;
     while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;
@@ -513,7 +560,7 @@ function tickWalkers(t){
   }
  });
  // 秘书只在三层总裁办公室慢走，不蹦，平滑朝向
- const dt2=t*.20;
+ const dt2=(window.__pausedName==='秘书'?tEff:t)*.20;
  const dx=Math.cos(dt2)*1.45,dz=-Math.sin(dt2*1.25)*.62;
  dog.position.set(-.6+Math.sin(dt2)*1.45,6.2+Math.abs(Math.sin(t*5))*.012,2.05+Math.cos(dt2*1.25)*.5);
  const dDesired=Math.atan2(dx,dz);let dDiff=dDesired-dog.rotation.y;
@@ -653,6 +700,76 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,40),
  new THREE.MeshStandardMaterial({color:0x0a0c0f,roughness:.25,metalness:.6}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-.24;ground.receiveShadow=true;scene.add(ground);
 
+
+/* ---------- 情绪 + 员工自己聊天：全部头顶气泡，跟随人物 ---------- */
+function headBubble(w,h,scale){
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const tex=new THREE.CanvasTexture(c);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+ sp.scale.set(scale,scale*h/w,1);sp.visible=false;
+ sp.userData.set=(txt,bg,fg)=>{
+  const x=c.getContext('2d');x.clearRect(0,0,w,h);
+  x.fillStyle=bg||'rgba(255,255,255,.95)';
+  x.beginPath();x.roundRect(6,6,w-12,h-26,26);x.fill();
+  x.beginPath();x.moveTo(w/2-14,h-24);x.lineTo(w/2+14,h-24);x.lineTo(w/2,h-4);x.closePath();x.fill();
+  x.fillStyle=fg||'#222';x.textAlign='center';x.textBaseline='middle';
+  const lines=[];let line='';
+  for(const ch of txt){if(x.measureText(line+ch).width>w-56&&line){lines.push(line);line=ch}else line+=ch}
+  if(line)lines.push(line);
+  x.font='700 '+(lines.length>1?34:40)+'px sans-serif';
+  lines.slice(0,2).forEach((L,i)=>x.fillText(L,w/2,(h-20)/2+(i-(Math.min(lines.length,2)-1)/2)*42));
+  tex.needsUpdate=true;sp.visible=true;
+ };
+ return sp;
+}
+const MOODS=[['😊 开心',1.15,1.3],['💪 忙碌',1.3,1.1],['😴 有点累',.65,.5],['🤩 兴奋',1.45,1.6],['☕ 想喝咖啡',.9,.8],['🎯 专注',1.0,.7],['😌 放松',.8,.7],['🔥 干劲十足',1.35,1.4]];
+const people=employeeRegistry.filter(e=>e.r);
+people.forEach((e,i)=>{
+ e.moodBubble=headBubble(300,120,1.05);e.moodBubble.position.set(.62,2.62,0);e.r.add(e.moodBubble);
+ e.chatBubble=headBubble(460,150,1.85);e.chatBubble.position.set(0,3.25,0);e.r.add(e.chatBubble);
+ const m=MOODS[i%MOODS.length];e.mood=m[0];e.moodSpeed=m[1];e.moodBob=m[2];
+ e.moodBubble.userData.set(m[0],'rgba(255,243,214,.95)','#6b4a12');
+});
+window.__wbMoods=()=>people.map(e=>({name:e.info.name,mood:e.mood,bubble:e.moodBubble.visible}));
+let moodIdx=0;
+setInterval(()=>{ // 轮流换情绪，节奏自然不刷屏
+ const e=people[moodIdx++%people.length];if(!e)return;
+ const m=MOODS[Math.floor(Math.random()*MOODS.length)];
+ e.mood=m[0];e.moodSpeed=m[1];e.moodBob=m[2];
+ e.moodBubble.userData.set(m[0],'rgba(255,243,214,.95)','#6b4a12');
+ if(e.r.userData.head)e.r.userData.head.rotation.z=(Math.random()-.5)*.14;
+},6500);
+const CHATS=[
+ [['Muse','GPT','壹原始下一条文案好了吗？'],['GPT','Muse','好了，29号公测这个点最热。'],['Muse','GPT','好，我审核完给老大确认。']],
+ [['豆包','DeepSeek','评论区都在问开区时间。'],['DeepSeek','豆包','1月8号18点，核实过了。'],['豆包','DeepSeek','那我盯紧评论。']],
+ [['小狸','Muse','播放又涨了！'],['Muse','小狸','稳住，每天两部别限流。']],
+ [['秘书','Muse','老大日程：29号15点公测。'],['Muse','秘书','收到，你提醒得好。'],['秘书','Muse','待拍板的我也记着呢。']],
+ [['GPT','豆包','热点有什么新动向？'],['豆包','GPT','壹原始热度还在涨。']],
+ [['阿鹦','灵灵','微信有消息我先盯着。'],['灵灵','阿鹦','新选题我也备好了。']],
+ [['橘座','信使','湿巾等实名，急不来。'],['信使','橘座','Gmail也等老大授权。']],
+ [['头狼','Muse','商单、带货、占位三条路。'],['Muse','头狼','排好优先级报老大。']],
+ [['DeepSeek','GPT','数据我核完了。'],['GPT','DeepSeek','好，文案只用核实的。']],
+ [['秘书','豆包','会议室一会儿开会。'],['豆包','秘书','好，我准时到。']],
+];
+window.__wbChatLog=[];let chatBusy=false,chatIdx=0;
+function playChat(){
+ if(chatBusy)return;chatBusy=true;
+ const lines=CHATS[chatIdx++%CHATS.length];let i=0;
+ const step=()=>{
+  people.forEach(e=>e.chatBubble.visible=false);
+  if(i>=lines.length){chatBusy=false;return}
+  const [who,,txt]=lines[i++];
+  const e=people.find(x=>x.info.name.includes(who));
+  if(e){e.chatBubble.userData.set(txt);window.__wbChatLog.push(who+': '+txt);
+   if(window.__wbChatLog.length>40)window.__wbChatLog.splice(0,10);}
+  setTimeout(step,2800);
+ };
+ step();
+}
+window.__wbChatNow=()=>{chatBusy=false;playChat();return true};
+setTimeout(playChat,3500);
+setInterval(playChat,26000); // 约半分钟一轮，不吵
+
 /* ---------- 交互 ---------- */
 const card=document.getElementById('card');
 let curInfo=null;
@@ -713,7 +830,7 @@ document.querySelectorAll('.npc-opt').forEach(b=>b.onclick=()=>{chatInput.value=
 document.getElementById('chatSend').onclick=sendChat;
 chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('chatSend').click()});
 
-document.getElementById('close').onclick=()=>card.classList.remove('show');
+document.getElementById('close').onclick=()=>{card.classList.remove('show');window.__pausedName='';selRing.visible=false};
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let downAt=0,downXY=null,pinchAt=0,lastBldTap={t:0,x:0,y:0};
 const selRing=new THREE.Mesh(new THREE.RingGeometry(.62,.78,40),new THREE.MeshBasicMaterial({color:0xf3c96b,side:THREE.DoubleSide,transparent:true,opacity:.95}));
 selRing.rotation.x=-Math.PI/2;selRing.visible=false;scene.add(selRing);
@@ -722,8 +839,8 @@ window.__wbSel=()=>({name:lastPersonTap.name,ring:selRing.visible});
 renderer.domElement.addEventListener('pointerdown',e=>{downAt=Date.now();downXY={x:e.clientX,y:e.clientY};if(_pts.size>1)pinchAt=Date.now()});
 renderer.domElement.addEventListener('pointerup',e=>{
  const now=Date.now();
- if(now-downAt>650)return;
- if(downXY&&Math.hypot(e.clientX-downXY.x,e.clientY-downXY.y)>26)return;
+ if(now-downAt>900)return;
+ if(downXY&&Math.hypot(e.clientX-downXY.x,e.clientY-downXY.y)>34)return;
  if(_pts.size>1||now-pinchAt<350)return;
  ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);
  ray.setFromCamera(ptr,camera);
@@ -731,18 +848,32 @@ renderer.domElement.addEventListener('pointerup',e=>{
  if(hit&&hit.object.userData.enterBuilding&&view==='pano'){
   setView('1');return; // 单击大楼直接进一层
  }
+ const openPerson=(person)=>{
+  lastPersonTap={name:person.info.name,t:now,x:e.clientX,y:e.clientY};
+  selGroup=person.g;selRing.visible=true;
+  const wp=new THREE.Vector3();(person.r||person.g).getWorldPosition(wp);
+  selRing.position.set(wp.x,Math.floor(wp.y/3.1)*3.1+.06,wp.z);
+  window.__pausedName=person.info.name; // 点中暂停走动，关卡恢复
+  if(window.unlockVoice)unlockVoice('点人物');
+  showCard(person.info);toast('💬 '+person.info.name+' · '+(person.mood||'在岗'));
+ };
  if(hit&&hit.object.userData.info){
   const info=hit.object.userData.info;
-  const person=employeeRegistry.find(x=>x.info===info);
-  if(!person){showCard(info);return} // 设施单击看详情
-  const isDouble=lastPersonTap.name===info.name&&now-lastPersonTap.t<520&&Math.hypot(e.clientX-lastPersonTap.x,e.clientY-lastPersonTap.y)<70;
-  if(isDouble){lastPersonTap={name:'',t:0,x:0,y:0};selRing.visible=false;selGroup=null;showCard(info);return}
-  lastPersonTap={name:info.name,t:now,x:e.clientX,y:e.clientY};
-  selGroup=person.g;selRing.visible=true;
-  const wp=new THREE.Vector3();person.g.getWorldPosition(wp);selRing.position.set(wp.x,wp.y+.04,wp.z);
-  if(window.unlockVoice)unlockVoice('选中人物');
-  toast('已选中 '+info.name+' · 再双击他互动');
+  const person=employeeRegistry.find(x=>x.info===info&&x.r);
+  if(person){openPerson(person);return} // 单击人物直接开对话框，双击同样打开
  }
+ // 热区没命中时：点到人物附近(屏幕90px内)也算点中，手机好点
+ if(view!=='pano'){
+  let best=null,bestD=95;
+  employeeRegistry.forEach(x=>{if(!x.r||x.floor!==view)return;
+   const v=new THREE.Vector3();x.r.getWorldPosition(v);v.y+=1.0;v.project(camera);
+   if(v.z>1)return;
+   const sx=(v.x*.5+.5)*innerWidth,sy=(-v.y*.5+.5)*innerHeight;
+   const d=Math.hypot(e.clientX-sx,e.clientY-sy);
+   if(d<bestD){bestD=d;best=x}});
+  if(best){openPerson(best);return}
+ }
+ if(hit&&hit.object.userData.info){showCard(hit.object.userData.info);return} // 设施单击看详情
 });
 /* 拖动环绕 */
 let drag=null,theta=.42,phi=.34,dist=31;
@@ -755,6 +886,9 @@ addEventListener('wheel',e=>{dist=Math.min(36,Math.max(10,dist+e.deltaY*.02))},{
 /* 手机双指拉远拉近 */
 const _pts=new Map();let _pinchD=0;
 renderer.domElement.style.touchAction='none';
+renderer.domElement.addEventListener('dblclick',e=>e.preventDefault());
+renderer.domElement.addEventListener('touchend',e=>{if(e.touches.length===0)e.preventDefault()},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
 renderer.domElement.addEventListener('pointerdown',e=>{_pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(_pts.size===2){pinchAt=Date.now();lastBldTap={t:0,x:0,y:0};const a=[..._pts.values()];_pinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);drag=null;}});
 renderer.domElement.addEventListener('pointermove',e=>{if(!_pts.has(e.pointerId))return;_pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(_pts.size===2&&_pinchD>0){const a=[..._pts.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);dist=Math.min(36,Math.max(10,dist*_pinchD/d));_pinchD=d;}});
 const _up=e=>{_pts.delete(e.pointerId);if(_pts.size<2)_pinchD=0;};
@@ -784,10 +918,10 @@ function toast(t){toastEl.textContent=t;toastEl.style.display='block';
 /* ---------- 视图：楼外入口 / 一二三层 ---------- */
 let view='pano',camTgtGoal=new THREE.Vector3(0,4.2,0);
 const viewCfg={
- pano:{title:'muse-ai办公楼',theta:.42,phi:.30,dist:34,tgt:[0,4.6,0],ext:true,bg:0x87ceeb,fog:[70,180]},
- '1':{title:'一层 · 执行层',theta:0,phi:.30,dist:16.5,tgt:[0,1.3,0],ext:false,bg:0x07090c,fog:[26,46]},
- '2':{title:'二层 · 运营层',theta:0,phi:.30,dist:16.5,tgt:[0,4.4,0],ext:false,bg:0x07090c,fog:[26,46]},
- '3':{title:'三层 · 董事长层',theta:0,phi:.30,dist:16.5,tgt:[0,7.5,0],ext:false,bg:0x07090c,fog:[26,46]},
+ pano:{title:'muse-ai办公楼',theta:.42,phi:.30,dist:38,tgt:[0,4.6,0],ext:true,bg:0x87ceeb,fog:[70,180]},
+ '1':{title:'一层 · 执行层',theta:0,phi:.30,dist:18.8,tgt:[0,1.3,0],ext:false,bg:0x07090c,fog:[26,46]},
+ '2':{title:'二层 · 运营层',theta:0,phi:.30,dist:18.8,tgt:[0,4.4,0],ext:false,bg:0x07090c,fog:[26,46]},
+ '3':{title:'三层 · 董事长层',theta:0,phi:.30,dist:18.8,tgt:[0,7.5,0],ext:false,bg:0x07090c,fog:[26,46]},
 };
 function setView(v){
  view=v;const c=viewCfg[v];
@@ -919,7 +1053,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
 <div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse· GPT · 豆包 · DeepSeek</div>
 
-<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v2.8 通道检查中…</div><div id="voiceStatus" style="font-size:12px;color:#f6d488;margin-bottom:6px">🔊 声音已开：点发送后回复会朗读出来，没声点顶部「声音开」试听</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
+<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v2.9 通道检查中…</div><div id="voiceStatus" style="font-size:12px;color:#f6d488;margin-bottom:6px">🔊 声音已开：点发送后回复会朗读出来，没声点顶部「声音开」试听</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
 <div id="meetMsgs" style="height:26vh;min-height:110px;overflow:auto;display:flex;flex-direction:column;gap:8px;border:1px solid #2b333c;border-radius:14px;padding:10px;margin-bottom:10px;background:#0d1117"></div>
 <div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
 <div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
@@ -937,7 +1071,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。Muse、GPT、豆包、DeepSeek四人都在，老大发话。'},{r:'them',t:'Muse：老大发话，我派活，大家一起答。'}];
  function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse(总经理)?：/,'').replace(/^Muse[： ]/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map((m,i)=>'<div class="msg '+m.r+'"><span style="opacity:.55;font-size:10px">#'+(i+1)+'楼 </span>'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;const qc=document.getElementById('quoteCard');if(qc){const q=[...hist].reverse().find(m=>m.r==='them'&&!m.t.includes('正在想'));if(q)qc.textContent='💬 金句卡：'+q.t.slice(0,70)}try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}}
- const openMeet=()=>{if(window.unlockVoice)unlockVoice('会议室');mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v2.8 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
+ const openMeet=()=>{if(window.unlockVoice)unlockVoice('会议室');mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v2.9 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
  document.getElementById('meetClose').onclick=()=>mp.style.display='none';document.addEventListener('visibilitychange',()=>{if(document.hidden)render()});window.addEventListener('beforeunload',()=>{try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}});
  function send(){
   if(window.unlockVoice)unlockVoice('发送');
@@ -991,8 +1125,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 
 <script>
-const APP_VERSION='2.8';
+const APP_VERSION='2.9';
 const CHANGELOG=[
+ ['2.9','2026-12-28','点人物修好：手机双击不了，改单击人物/名牌直接开NPC对话框，热区放大、点附近也算、点中暂停走动、防双击缩放；人物有情绪（开心/忙碌/累/兴奋，头顶气泡+姿态变化），员工自己一来一回聊天，头顶气泡跟随移动，不用触发；办公楼扩大豪华升级：楼体更宽气派、大堂前台水晶吊灯、红毯金边、工位区地毯绿植、会议室/休息区升级、总裁办公室+秘书位、玻璃幕墙金色立柱，空间宽敞不挤'],
  ['2.8','2026-12-28','修员工名单兜底：名单脚本移到面板之后绑定，点名字必开NPC对话框（此前 empClose 未加载报错导致名字点击没绑上）'],
  ['2.7','2026-12-28','双击人物本体互动：单击人物只选中（脚下金圈+提示再双击），双击人物/名牌打开NPC对话框；顶部去掉员工互动入口，员工名单兜底收进「更多」里'],
  ['2.6','2026-12-28','三层总裁办公室角色改为女性秘书「秘书」：Q版、戴眼镜、职业装，只在三层走动，点她汇报日程/提醒事项/闲聊互动'],
