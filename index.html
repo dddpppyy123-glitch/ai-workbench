@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>3D muse-ai办公楼 · Muse AI 公司</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20"><link rel="icon" type="image/png" href="icon-192.png?v=23">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07090c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Muse办公楼"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=20"><link rel="icon" type="image/png" href="icon-192.png?v=24">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#07090c;color:#f2ead8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -41,7 +41,7 @@ button{font-family:inherit;cursor:pointer}
 #sheetClose{float:right;background:none;border:none;color:#9aa3ab;font-size:20px}
 #toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:7;background:rgba(13,16,19,.92);border:1px solid #4a3d24;color:#f3c96b;border-radius:99px;padding:8px 16px;font-size:13px;display:none;white-space:nowrap}
 @media(min-width:900px){#card{left:auto;right:22px;width:420px;bottom:92px}.bar{left:auto;right:22px;width:420px}h1{font-size:30px}}
-#installBar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:20;background:rgba(13,16,19,.95);border:1px solid #d9a94e;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.5)}#installBar.show{display:flex}#installBar img{width:44px;height:44px;border-radius:10px}#installBar .t{flex:1;font-size:13px;line-height:1.45}#installBar .t b{font-size:15px;color:#fff}#installBtn{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:10px 14px;font-weight:800}#installClose{background:none;border:none;color:#9aa3ab;font-size:18px}#chatBox{margin-top:12px;border-top:1px solid #39424a;padding-top:10px}#chatMsgs{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:9px}.msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.msg.me{align-self:flex-end;background:#d9a94e;color:#241a08}.msg.them{align-self:flex-start;background:#1c242c;color:#e8e2d2}.msg.sys{align-self:center;background:#2b2f34;color:#b9c7c0;font-size:11px}#chatRow{display:flex;gap:8px}#chatInput{flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:11px 14px;font-size:15px}#chatSend{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800}</style></head><body><div id="installBar"><img src="icon-192.png?v=23" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
+#installBar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:20;background:rgba(13,16,19,.95);border:1px solid #d9a94e;border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.5)}#installBar.show{display:flex}#installBar img{width:44px;height:44px;border-radius:10px}#installBar .t{flex:1;font-size:13px;line-height:1.45}#installBar .t b{font-size:15px;color:#fff}#installBtn{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:10px 14px;font-weight:800}#installClose{background:none;border:none;color:#9aa3ab;font-size:18px}#chatBox{margin-top:12px;border-top:1px solid #39424a;padding-top:10px}#chatMsgs{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-bottom:9px}.msg{max-width:88%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.msg.me{align-self:flex-end;background:#d9a94e;color:#241a08}.msg.them{align-self:flex-start;background:#1c242c;color:#e8e2d2}.msg.sys{align-self:center;background:#2b2f34;color:#b9c7c0;font-size:11px}#chatRow{display:flex;gap:8px}#chatInput{flex:1;min-width:0;background:#0d1117;border:1px solid #39424a;border-radius:99px;color:#fff;padding:11px 14px;font-size:15px}#chatSend{background:linear-gradient(180deg,#f6d488,#d9a94e);color:#241a08;border:none;border-radius:99px;padding:0 18px;font-weight:800}</style></head><body><div id="installBar"><img src="icon-192.png?v=24" alt=""><div class="t"><b>放到手机桌面</b><br><span id="installTip">点安装，以后桌面图标直接进公司</span></div><button id="installBtn">安装</button><button id="installClose">×</button></div>
 <div id="scene"></div><div id="loading" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0b1626;color:#f6d488;font-size:18px;z-index:99">muse-ai办公楼加载中…</div>
 <div class="hud">
  <div class="kicker">MUSE &amp; CREW · AI 公司</div>
@@ -66,7 +66,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <div class="pills" id="moreRow" style="display:none;margin-top:6px">
  <button class="pill" id="pillPending">待拍板 6</button>
- <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v2.3 更新记录</button>
+ <button class="pill" id="boardBtn">📋 派活看板</button><button class="pill ghost" id="charterBtn">📜 工作章程</button><button class="pill ghost" id="dailyBtn">📰 每日汇报</button><button class="pill ghost" id="verBtn">v2.4 更新记录</button>
  <button class="pill ghost" id="refresh">↻ 刷新</button>
 </div>
 <script>document.getElementById('moreBtn').onclick=function(){var r=document.getElementById('moreRow'),open=r.style.display!=='none';r.style.display=open?'none':'flex';this.textContent=open?'更多 ▾':'收起 ▴'};</script>
@@ -105,7 +105,7 @@ const dailyHTML=`<h2 style="color:#fff;margin:0 0 10px">📰 每日汇报 · 202
 <p><b style="color:#f3c96b">抖音（四喜丸子）</b><br>《为什么大家都想去玩壹原始？》播放 1.8 万、点赞 123、评论 105、收藏 32、分享 67。<br>《抢件装备就叫跑单？》播放 331、点赞 3、评论 18。<br>评论自动回复每小时一轮，最新一轮代回 1 条，未回复 0。</p>
 <p><b style="color:#f3c96b">多平台同步</b><br>微信视频号 3 条已发布公开。B站前两条已投稿，第三条《重点更新》已上传待确认提交。今日头条被“账号信息未完善/认证频繁”拦住，未发布。</p>
 <p><b style="color:#f3c96b">壹原始系列</b><br>第二部《世外桃源重点更新》已发抖音，播放 71、点赞 2。29 号 15:00 公测，1 月 8 日 18:00 正式开区。每天最少 2 部、防限流，封面带“壹原始”。</p>
-<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v2.3：重要一排+员工名单+更多；单击进楼层；人物大热区可点、走动去休息区、跨层走楼梯；三层粉镜狗狗互动；回复朗读出声。</p>
+<p><b style="color:#f3c96b">工作台</b><br>muse-ai办公楼 v2.4：重要一排+员工名单+更多；单击进楼层；人物大热区可点、走动去休息区、跨层走楼梯；三层老大的狗互动；回复朗读出声。</p>
 <p><b style="color:#f3c96b">等老大拍板</b><br>壹原始第二部备稿是否开工；带货号小猪佩琪实名与保证金；Gmail 授权；开源项目确认编号；头条账号完善。</p>`;
 const ip=document.getElementById('infoPanel'),ib=document.getElementById('infoBody');
 document.getElementById('charterBtn').onclick=()=>{ib.innerHTML=charterHTML;ip.style.display='block'};
@@ -384,28 +384,28 @@ staircase(0);staircase(3.1);
  const hit=box(3.6,2.2,2,new THREE.MeshBasicMaterial({visible:false}),0,1,0,g,false);hit.userData.info=info;clickables.push(hit);tag.userData.info=info;clickables.push(tag);
  employeeRegistry.push({info,g,r:null,floor:'1'});
 })();
-/* ---------- 粉镜狗狗（只在三层总裁办公室） ---------- */
-const dogInfo=I('粉镜狗狗','陪伴中','b-work','三楼总裁办公室 · 只在三层走动','戴粉色眼镜的Q版狗狗，只在三层总裁办公室活动。点它摸头、喂食、陪玩，好感会涨。','“汪！老大来啦！”');
+/* ---------- 老大的狗（只在三层总裁办公室） ---------- */
+const dogInfo=I('老大的狗','陪伴中','b-work','三楼总裁办公室 · 只在三层走动','粉色皮肤、戴黑色眼镜的Q版狗狗，只在三层总裁办公室活动。点它摸头、喂食、陪玩，好感会涨。','“汪！老大来啦！”');
 const dog=new THREE.Group();dog.position.set(-.6,6.2,2.15);scene.add(dog);
 (function buildDog(){
- const fur=new THREE.MeshStandardMaterial({color:0xf2c48d,roughness:.7}),cream=new THREE.MeshStandardMaterial({color:0xfff1dc,roughness:.7});
+ const fur=new THREE.MeshStandardMaterial({color:0xffa8c5,roughness:.7}),cream=new THREE.MeshStandardMaterial({color:0xffd6e4,roughness:.7});
  const body=sph(.34,fur,0,.42,0,dog);body.scale.set(1,.82,1.25);
  sph(.26,cream,0,.34,.18,dog).scale.set(.85,.7,.9);
  const head=sph(.34,fur,0,.82,.34,dog);
  sph(.17,cream,0,.72,.62,dog).scale.set(1,.72,.8); // 口鼻
  sph(.055,new THREE.MeshBasicMaterial({color:0x222222}),0,.78,.78,dog); // 鼻子
  sph(.045,new THREE.MeshBasicMaterial({color:0xd96a7a}),0,.62,.70,dog).scale.set(1,.55,.7); // 舌头
- [-1,1].forEach(sd=>{const ear=sph(.15,new THREE.MeshStandardMaterial({color:0xb97a45,roughness:.8}),sd*.30,.88,.28,dog);ear.scale.set(.55,1.25,.8);ear.rotation.z=sd*.25;
+ [-1,1].forEach(sd=>{const ear=sph(.15,new THREE.MeshStandardMaterial({color:0xe87aa1,roughness:.8}),sd*.30,.88,.28,dog);ear.scale.set(.55,1.25,.8);ear.rotation.z=sd*.25;
   sph(.045,new THREE.MeshBasicMaterial({color:0x20243a}),sd*.13,.90,.64,dog);
   // 粉色眼镜框
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.115,.022,10,28),new THREE.MeshBasicMaterial({color:0xff5fa2}));
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.115,.022,10,28),new THREE.MeshBasicMaterial({color:0x111111}));
   ring.position.set(sd*.14,.91,.66);dog.add(ring);
   cyl(.055,.05,.34,fur,sd*.18,.17,.28,dog,10);cyl(.055,.05,.34,fur,sd*.18,.17,-.30,dog,10);
   sph(.085,cream,sd*.18,.03,.36,dog).scale.set(1,.5,1.4);sph(.085,cream,sd*.18,.03,-.22,dog).scale.set(1,.5,1.4);});
- box(.16,.035,.035,new THREE.MeshBasicMaterial({color:0xff5fa2}),0,.93,.67,dog,false); // 眼镜横梁
- const collar=cyl(.24,.26,.09,new THREE.MeshBasicMaterial({color:0xff5fa2}),0,.62,.34,dog,20);collar.rotation.x=.35;
+ box(.16,.035,.035,new THREE.MeshBasicMaterial({color:0x111111}),0,.93,.67,dog,false); // 黑色眼镜横梁
+ const collar=cyl(.24,.26,.09,new THREE.MeshBasicMaterial({color:0x222222}),0,.62,.34,dog,20);collar.rotation.x=.35;
  const tail=cyl(.045,.03,.42,fur,0,.58,-.48,dog,10);tail.rotation.x=-.9;dog.userData.tail=tail;dog.userData.head=head;
- const tag=textSprite('粉镜狗狗 🐶',{size:36,color:'#ffd3e6',bg:'rgba(60,10,35,.78)',scale:.66});tag.position.set(0,1.55,.2);tag.userData.info=dogInfo;dog.add(tag);clickables.push(tag);
+ const tag=textSprite('老大的狗 🐶',{size:36,color:'#ffd3e6',bg:'rgba(60,10,35,.78)',scale:.66});tag.position.set(0,1.55,.2);tag.userData.info=dogInfo;dog.add(tag);clickables.push(tag);
  const hit=sph(.95,new THREE.MeshBasicMaterial({visible:false}),0,.65,.1,dog);hit.userData.info=dogInfo;clickables.push(hit);
  dog.traverse(o=>{if(o.isMesh&&!o.userData.info){o.userData.info=dogInfo;clickables.push(o)}});
  employeeRegistry.push({info:dogInfo,g:dog,r:dog,floor:'3'});
@@ -424,41 +424,98 @@ const REST_SPOTS=[[4.35,0,2.0,'坐沙发休息'],[5.45,0,2.15,'喝咖啡'],[6.15
  walkers.push({e,r:e.r,home,homeParent:e.g,homeLocal:e.r.position.clone(),homeRot:e.r.rotation.y,spot:REST_SPOTS[i],phase:i*7,state:'work',label});
 });
 window.__walkers=walkers;window.__dog=dog;window.__employees=employeeRegistry;
+let _walkLastT=0;window.__walkDebug=[];
+function _routePoint(route,dist){
+ let d=dist;
+ for(let i=0;i<route.length-1;i++){
+  const a=route[i],b=route[i+1],len=a.p.distanceTo(b.p);
+  if(d<=len||i===route.length-2){
+   const k=len?Math.min(1,Math.max(0,d/len)):0;
+   const pos=a.p.clone().lerp(b.p,k);
+   if(b.stair){ // 楼梯逐级：y按12级台阶量化，z连续前进
+     const step=Math.floor(k*12)/12;
+     pos.y=a.p.y+(b.p.y-a.p.y)*step;
+   }
+   const dir=b.p.clone().sub(a.p);dir.y=0;
+   return {pos,dir:dir.lengthSq()?dir.normalize():new THREE.Vector3(0,0,1),stair:!!b.stair};
+  }
+  d-=len;
+ }
+ const last=route[route.length-1];return {pos:last.p.clone(),dir:new THREE.Vector3(0,0,1),stair:false};
+}
+function _routeLen(route){let L=0;for(let i=0;i<route.length-1;i++)L+=route[i].p.distanceTo(route[i+1].p);return L}
 function tickWalkers(t){
+ const dt=Math.min(.05,Math.max(.001,t-_walkLastT||.016));_walkLastT=t;
  walkers.forEach((wk,i)=>{
-  const cyc=(t+wk.phase)%48; // 48秒一轮轮流休息
-  const r=wk.r;let target=null,state='';
-  const rest=new THREE.Vector3(wk.spot[0],wk.spot[1]+.42,wk.spot[2]);
-  const stairB=new THREE.Vector3(6.85,.42,2.5),stairT=new THREE.Vector3(6.85,3.52,-1.55);
-  const cross=(wk.home.y<2&&wk.spot[1]>2)||(wk.home.y>2&&wk.spot[1]<2);
-  const routeOut=cross?[new THREE.Vector3(wk.home.x,wk.home.y,2.55),stairB,stairT,new THREE.Vector3(wk.spot[0],wk.spot[1]+.42,2.55),rest]
-                      :[new THREE.Vector3(wk.home.x,wk.home.y,2.55),new THREE.Vector3(wk.spot[0],wk.spot[1]+.42,2.55),rest];
-  const routeBack=[...routeOut].reverse().concat([wk.home]);
-  const lerpRoute=(route,k)=>{const seg=Math.min(route.length-2,Math.floor(k*(route.length-1)));const f=k*(route.length-1)-seg;
-    return route[seg].clone().lerp(route[seg+1],f)};
-  if(cyc<18){state='work';target=wk.home}
-  else if(cyc<27){state='walk';target=lerpRoute(routeOut,(cyc-18)/9)}
-  else if(cyc<38){state='rest';target=rest}
-  else if(cyc<47){state='walk';target=lerpRoute(routeBack,(cyc-38)/9)}
-  else{state='work';target=wk.home}
+  const r=wk.r;
+  if(!wk.routeOut){
+   const laneZ=2.30+(i%3)*.16, stairX=i%2?7.02:6.68;
+   const rest=new THREE.Vector3(wk.spot[0],wk.spot[1]+.42,wk.spot[2]);
+   const cross=(wk.home.y<2&&wk.spot[1]>2)||(wk.home.y>2&&wk.spot[1]<2);
+   const P=(x,y,z,stair)=>({p:new THREE.Vector3(x,y,z),stair:!!stair});
+   if(cross){
+     const up=wk.spot[1]>2;
+     const yA=up?.42:3.52,yB=up?3.52:.42;
+     wk.routeOut=[P(wk.home.x,wk.home.y,wk.home.z),P(wk.home.x,wk.home.y,laneZ),P(stairX,yA,laneZ),
+       P(stairX,yB,-1.55,true),P(stairX,yB,laneZ),P(wk.spot[0],wk.spot[1]+.42,laneZ),P(rest.x,rest.y,rest.z)];
+   }else{
+     wk.routeOut=[P(wk.home.x,wk.home.y,wk.home.z),P(wk.home.x,wk.home.y,laneZ),
+       P(wk.spot[0],wk.spot[1]+.42,laneZ),P(rest.x,rest.y,rest.z)];
+   }
+   wk.routeBack=[...wk.routeOut].reverse().map((pt,idx,arr)=>({p:pt.p.clone(),stair:idx>0&&arr[idx-1].stair}));
+   // 回程楼梯段标记：从楼梯顶/底到另一端那一段
+   wk.lenOut=_routeLen(wk.routeOut);wk.lenBack=_routeLen(wk.routeBack);
+   wk.speed=1.02;wk.workT=20;wk.restT=15;
+   wk.cycle=wk.workT+wk.lenOut/wk.speed+wk.restT+wk.lenBack/wk.speed+4;
+  }
+  const cyc=(t+wk.phase*1.7)%wk.cycle;
+  let state='',route=null,dist=0;
+  const tWalk=wk.workT,tRest=tWalk+wk.lenOut/wk.speed,tBack=tRest+wk.restT,tHome=tBack+wk.lenBack/wk.speed;
+  if(cyc<tWalk)state='work';
+  else if(cyc<tRest){state='walk';route=wk.routeOut;dist=(cyc-tWalk)*wk.speed}
+  else if(cyc<tBack)state='rest';
+  else if(cyc<tHome){state='walk';route=wk.routeBack;dist=(cyc-tBack)*wk.speed}
+  else state='work';
   if(state!==wk.state){
     wk.state=state;
     if(state==='work'){wk.homeParent.attach(r);r.position.copy(wk.homeLocal);r.rotation.y=wk.homeRot;wk.label.visible=false}
     else{scene.attach(r);wk.label.visible=true;wk.label.userData.set(state==='rest'?wk.spot[3]:'走动中…')}
   }
-  if(state!=='work'&&target){
-    const prev=r.position.clone();r.position.lerp(target,.045);
-    const dx=r.position.x-prev.x,dz=r.position.z-prev.z;
-    if(Math.hypot(dx,dz)>.001)r.rotation.y=Math.atan2(dx,dz);
-    r.position.y=target.y+(state==='walk'?Math.abs(Math.sin(t*9+i))*.07:Math.sin(t*2+i)*.025);
-    if(state==='rest')wk.label.userData.set(wk.spot[3]);
+  if(state==='walk'&&route){
+    const {pos,dir,stair}=_routePoint(route,dist);
+    r.position.copy(pos);
+    r.position.y+=Math.abs(Math.sin(t*5.2+i*1.3))*.016; // 轻微脚步起伏，不蹦
+    const desired=Math.atan2(dir.x,dir.z);
+    let diff=desired-r.rotation.y;
+    while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;
+    r.rotation.y+=diff*Math.min(1,dt*7); // 平滑转身，面朝前进方向
+    if(r.userData.arms)r.userData.arms.forEach((a,j)=>a.rotation.x=-.25+Math.sin(t*5.2+i*1.3+(j?Math.PI:0))*.45);
+    wk.label.userData.set(stair?(dir.z<0?'上楼梯…':'下楼梯…'):'走动中…');
+    wk._dir=dir;wk._stair=stair;
+  }else if(state==='rest'){
+    const rest=wk.routeOut[wk.routeOut.length-1].p;
+    r.position.copy(rest);r.position.y+=Math.sin(t*1.6+i)*.008;
+    const desired=wk.spot[3].includes('窗')?0:Math.PI;
+    let diff=desired-r.rotation.y;while(diff>Math.PI)diff-=Math.PI*2;while(diff<-Math.PI)diff+=Math.PI*2;
+    r.rotation.y+=diff*Math.min(1,dt*4);
+    wk.label.userData.set(wk.spot[3]);wk._dir=null;wk._stair=false;
+  }
+  if(!wk._dbgAt||t-wk._dbgAt>.5){wk._dbgAt=t;
+    const face=new THREE.Vector3(Math.sin(r.rotation.y),0,Math.cos(r.rotation.y));
+    window.__walkDebug.push({t:+t.toFixed(1),name:wk.e.info.name,state,x:+r.position.x.toFixed(2),y:+r.position.y.toFixed(2),z:+r.position.z.toFixed(2),
+      rot:+r.rotation.y.toFixed(2),stair:!!wk._stair,faceDot:wk._dir?+face.dot(wk._dir).toFixed(2):null});
+    if(window.__walkDebug.length>600)window.__walkDebug.splice(0,200);
   }
  });
- // 狗狗只在三层总裁办公室小范围走动
- const dt2=t*.32;dog.position.set(-.6+Math.sin(dt2)*1.55,6.2+Math.abs(Math.sin(t*7))*.045,2.05+Math.cos(dt2*1.3)*.55);
- dog.rotation.y=Math.atan2(Math.cos(dt2)*1.55,-Math.sin(dt2*1.3)*.7);
- if(dog.userData.tail)dog.userData.tail.rotation.z=Math.sin(t*11)*.55;
- if(dog.userData.head)dog.userData.head.position.y=.82+Math.sin(t*3.2)*.025;
+ // 狗狗只在三层总裁办公室慢走，不蹦，平滑朝向
+ const dt2=t*.20;
+ const dx=Math.cos(dt2)*1.45,dz=-Math.sin(dt2*1.25)*.62;
+ dog.position.set(-.6+Math.sin(dt2)*1.45,6.2+Math.abs(Math.sin(t*5))*.012,2.05+Math.cos(dt2*1.25)*.5);
+ const dDesired=Math.atan2(dx,dz);let dDiff=dDesired-dog.rotation.y;
+ while(dDiff>Math.PI)dDiff-=Math.PI*2;while(dDiff<-Math.PI)dDiff+=Math.PI*2;
+ dog.rotation.y+=dDiff*Math.min(1,dt*5);
+ if(dog.userData.tail)dog.userData.tail.rotation.z=Math.sin(t*9)*.45;
+ if(dog.userData.head)dog.userData.head.position.y=.82+Math.sin(t*2.6)*.018;
 }
 
 /* ---------- muse-ai办公楼楼外（入口） ---------- */
@@ -600,7 +657,7 @@ GPT:'<svg width="60" height="60" viewBox="0 0 48 48" fill="none" stroke="#111" s
 '豆包':'<svg width="60" height="60" viewBox="0 0 48 48"><defs><linearGradient id="ndg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7cff"/><stop offset=".5" stop-color="#9b5cff"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><path d="M24 4c9 0 16 6.6 16 15 0 6-3.6 11-9 13.6L32 42l-8.6-5.2C13.6 35.4 8 28.4 8 19 8 10.6 15 4 24 4z" fill="url(#ndg)"/><circle cx="17" cy="19" r="3" fill="#fff"/><circle cx="25" cy="19" r="3" fill="#fff"/><circle cx="33" cy="19" r="3" fill="#fff"/></svg>',
 DeepSeek:'<svg width="62" height="62" viewBox="0 0 48 48"><path d="M6 27c2-9 11-15 21-14 4 .4 7 2 10 5l5-3-1 8c1 8-6 15-15 16-9 1-17-4-20-12z" fill="#4d6bfe"/><path d="M12 31c5 4 13 5 20 1-3 4-8 6-13 5-4-.8-6-3-7-6z" fill="#dbe4ff"/><circle cx="31" cy="22" r="2.4" fill="#fff"/></svg>'};
 function npcFace(name){for(const k in NPC_FACE)if(name.includes(k))return NPC_FACE[k];
- const animals={'粉镜狗狗':'🐶','小狸':'🦊','阿鹦':'🦜','橘座':'🐱','信使':'🕊️','灵灵':'🦄','头狼':'🐺','会议室':'🏢','机柜':'🗄️','董事长':'👑','大屏':'📺','研发':'🛠️','直播':'🎥','吧台':'☕'};
+ const animals={'老大的狗':'🐶','小狸':'🦊','阿鹦':'🦜','橘座':'🐱','信使':'🕊️','灵灵':'🦄','头狼':'🐺','会议室':'🏢','机柜':'🗄️','董事长':'👑','大屏':'📺','研发':'🛠️','直播':'🎥','吧台':'☕'};
  for(const k in animals)if(name.includes(k))return animals[k];return '🤖'}
 function favor(name,add){let n=0;try{n=+localStorage.getItem('favor-'+name)||0;if(add){n+=add;localStorage.setItem('favor-'+name,n)}}catch(e){}
  const el=document.getElementById('npcFavor');if(el)el.textContent='好感 '+'♥'.repeat(Math.min(5,1+Math.floor(n/3)))+'☆'.repeat(Math.max(0,4-Math.floor(n/3)))+' · 互动 '+n+' 次';return n}
@@ -631,8 +688,8 @@ async function sendChat(){
  const text=chatInput.value.trim();chatInput.value='';chatInput.dispatchEvent(new Event('wb-sent'));if(!text||!curInfo)return;pushMsg('me',text);favor(curInfo.name,1);
  const name=curInfo.name;
  if(name.includes('狗狗')){
-   const reply=/喂|骨头|吃/.test(text)?'汪汪！（叼住骨头，粉色眼镜都晃起来了）好吃！好感+1':/摸|头/.test(text)?'汪~（眯眼蹭你手，尾巴摇成风扇）再摸一下嘛':/玩|球/.test(text)?'汪！（叼球跑一圈又回来，只在三层办公室里）再扔一次！':'汪汪！（歪头看你，粉色眼镜闪闪的）老大陪我玩。';
-   setTimeout(()=>{pushMsg('them','粉镜狗狗：'+reply+'（狗狗互动，不是真AI）');if(window.speakAs)speakAs('粉镜狗狗',reply)},450);
+   const reply=/喂|骨头|吃/.test(text)?'汪汪！（叼住骨头，黑色眼镜都晃起来了）好吃！好感+1':/摸|头/.test(text)?'汪~（眯眼蹭你手，尾巴摇成风扇）再摸一下嘛':/玩|球/.test(text)?'汪！（叼球跑一圈又回来，只在三层办公室里）再扔一次！':'汪汪！（歪头看你，黑色眼镜闪闪的）老大陪我玩。';
+   setTimeout(()=>{pushMsg('them','老大的狗：'+reply+'（狗狗互动，不是真AI）');if(window.speakAs)speakAs('老大的狗',reply)},450);
    return;
  }
  const who=['Muse','GPT','豆包','DeepSeek'].find(w=>name.includes(w));
@@ -848,7 +905,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏢 会议室 · 群聊</b><button id="meetClose" style="background:none;border:none;color:#fff;font-size:22px">×</button></div>
 <div style="font-size:12px;color:#b9c7c0;margin:6px 0 10px">成员：老大 · Muse· GPT · 豆包 · DeepSeek</div>
 
-<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v2.3 通道检查中…</div><div id="voiceStatus" style="font-size:12px;color:#f6d488;margin-bottom:6px">🔊 声音已开：点发送后回复会朗读出来，没声点顶部「声音开」试听</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
+<div id="meetStatus" style="font-size:12px;color:#7ee2a8;margin-bottom:6px">v2.4 通道检查中…</div><div id="voiceStatus" style="font-size:12px;color:#f6d488;margin-bottom:6px">🔊 声音已开：点发送后回复会朗读出来，没声点顶部「声音开」试听</div><div id="quoteCard" style="background:linear-gradient(135deg,#2a2110,#171d22);border:1px solid #8a6a2f;border-radius:12px;padding:8px 11px;margin-bottom:6px;font-size:12px;color:#f6d488">💬 金句卡：等大家第一句</div><div id="rankLine" style="font-size:11px;color:#9aa3ab;margin-bottom:4px">🏆 回复速度榜：发话后见分晓</div><div style="font-size:11px;color:#9aa3ab;margin-bottom:4px">聊天记录</div>
 <div id="meetMsgs" style="height:26vh;min-height:110px;overflow:auto;display:flex;flex-direction:column;gap:8px;border:1px solid #2b333c;border-radius:14px;padding:10px;margin-bottom:10px;background:#0d1117"></div>
 <div id="meetScene" style="position:relative;height:230px;background:linear-gradient(180deg,#1a2a3a,#0d141c);border:1px solid #39424a;border-radius:16px;margin-bottom:10px;overflow:hidden">
 <div style="position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:46%;height:74px;background:radial-gradient(ellipse,#8a6a2f,#5a4318);border-radius:50%;border:3px solid #d9a94e"></div>
@@ -866,7 +923,7 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
  let hist=[];try{hist=JSON.parse(localStorage.getItem('meetHist')||'[]')}catch(e){}
  if(!hist.length)hist=[{r:'sys',t:'会议开始。Muse、GPT、豆包、DeepSeek四人都在，老大发话。'},{r:'them',t:'Muse：老大发话，我派活，大家一起答。'}];
  function bubble(who,t){const b=document.getElementById('bub-'+who);if(b)b.textContent=t.slice(0,60)}function render(){const last=[...hist].reverse();const g=last.find(m=>m.t.startsWith('GPT'));if(g)bubble('GPT',g.t.replace(/^GPT[： ]/,''));const c=last.find(m=>m.t.startsWith('Muse'));if(c)bubble('Muse',c.t.replace(/^Muse(总经理)?：/,'').replace(/^Muse[： ]/,''));const boss=last.find(m=>m.t.startsWith('老大：'));if(boss)bubble('老大',boss.t);['豆包','DeepSeek'].forEach(w=>{const m=last.find(x=>x.t.startsWith(w+'：'));if(m)bubble(w,m.t.slice(w.length+1))});mm.innerHTML=hist.map((m,i)=>'<div class="msg '+m.r+'"><span style="opacity:.55;font-size:10px">#'+(i+1)+'楼 </span>'+m.t.replace(/</g,'&lt;')+'</div>').join('');mm.scrollTop=mm.scrollHeight;const qc=document.getElementById('quoteCard');if(qc){const q=[...hist].reverse().find(m=>m.r==='them'&&!m.t.includes('正在想'));if(q)qc.textContent='💬 金句卡：'+q.t.slice(0,70)}try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}}
- const openMeet=()=>{if(window.unlockVoice)unlockVoice('会议室');mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v2.3 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
+ const openMeet=()=>{if(window.unlockVoice)unlockVoice('会议室');mp.style.display='flex';render();const st=document.getElementById('meetStatus');fetch('https://kvdb.io/MKCfMcw8HxUEo2fZWHY65s/in?t='+Date.now()).then(r=>{if(st)st.textContent=r.ok?'v2.4 通道正常，老大发话':'通道异常，已启用备用'}).catch(()=>{if(st)st.textContent='主通道不通，备用通道待命'})};document.getElementById('meetBtn').onclick=openMeet;const mb2=document.getElementById('meetBtn2');if(mb2)mb2.onclick=openMeet;
  document.getElementById('meetClose').onclick=()=>mp.style.display='none';document.addEventListener('visibilitychange',()=>{if(document.hidden)render()});window.addEventListener('beforeunload',()=>{try{localStorage.setItem('meetHist',JSON.stringify(hist.slice(-120)))}catch(e){}});
  function send(){
   if(window.unlockVoice)unlockVoice('发送');
@@ -920,8 +977,9 @@ window.addEventListener('appinstalled',()=>bar.classList.remove('show'));
 </script>
 
 <script>
-const APP_VERSION='2.3';
+const APP_VERSION='2.4';
 const CHANGELOG=[
+ ['2.4','2026-12-28','走动模拟真实化：按规划路线匀速走（约1米/秒）、平滑转身始终面朝前进方向、走路不蹦（轻微脚步起伏+摆臂）、上楼梯正面朝上逐级升高、下楼梯正面朝下逐级降低、走廊分道不来回横跳、到休息区停留再返回；狗狗三层内慢走不蹦'],
  ['2.3','2026-12-28','员工点不动真修：人物大热区+名牌可点+顶部👥员工名单兜底，点名字直接开NPC对话框；总裁办公室加戴粉色眼镜的狗狗（只在三层走动，摸头/喂食/陪玩互动）；楼内加真实楼梯扶手台阶，人物走动去休息娱乐区、跨层走楼梯上下，休息时坐沙发喝咖啡看窗外；点走动中的人物仍开对话框'],
  ['2.2','2026-12-28','听不到声音修复：声音开关放顶部一排最显眼、默认开，点发送/点人物/点会议室时先解锁手机语音，回复回来逐句朗读（中文语音、各人音色、失败有提示）；取消双击，点大楼/点一二三层单击直接进；顶部只放重要的一排：会议室、楼外、一二三层、声音，后面「更多 ▾」展开其余'],
  ['2.1','2026-12-28','会议室群聊放顶部第一个最显眼，底部也有会议室按钮，其余功能收进「更多 ▾」展开，不再横滑藏起来；点人物打开网游NPC对话框：大头像、称号状态、好感度、逐字对话、问工作/派活/夸他/闲聊选项+自由输入，Muse/GPT/豆包/DeepSeek真回复，动物Agent如实标注；双击判定放宽防误触'],
@@ -984,7 +1042,7 @@ window.unlockVoice=function(from){
 };
 if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{speechSynthesis.getVoices()}}
 document.addEventListener('pointerdown',()=>{if(window.__ttsOn&&!window.__voiceUnlocked)unlockVoice('点按')},{once:false});
-const VOICES={Muse:{pitch:.85,rate:1.02},GPT:{pitch:1.12,rate:1.04},'豆包':{pitch:1.35,rate:1.06},DeepSeek:{pitch:.65,rate:.98},'粉镜狗狗':{pitch:1.7,rate:1.12}};
+const VOICES={Muse:{pitch:.85,rate:1.02},GPT:{pitch:1.12,rate:1.04},'豆包':{pitch:1.35,rate:1.06},DeepSeek:{pitch:.65,rate:.98},'老大的狗':{pitch:1.7,rate:1.12}};
 window.speakAs=function(who,text){
  if(!window.__ttsOn){voiceStatus('🔇 声音关着，点顶部「声音开」打开');return}
  if(!window.speechSynthesis){voiceStatus('🔇 这台手机浏览器不支持朗读');return}
